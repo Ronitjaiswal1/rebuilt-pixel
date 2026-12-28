@@ -5,7 +5,7 @@
 
 export const home = {
   meta: {
-    title: "Rebuilt Pixel: AI and technology services",
+    title: "AI and technology services",
     description:
       "AI assistants and automation, websites and Android apps, data and machine learning, and cloud and DevOps. Scoped in writing, tested before launch, and the code is yours.",
   },
