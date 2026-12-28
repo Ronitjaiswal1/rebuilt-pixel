@@ -1,12 +1,21 @@
-import { siteUrl } from "@/lib/site-url";
-import { waHref, waMessages } from "@/lib/whatsapp";
+import { siteUrl, absoluteUrl } from "@/lib/site-url";
+import { contactChannel, contactHref } from "@/lib/contact";
+import { waMessages } from "@/lib/whatsapp";
 import { QrCode } from "./qr-code";
 
-/** Two QR codes: the website and a WhatsApp chat with a prefilled message. */
+/** Two QR codes: the website, and the active contact channel (or the contact page). */
 export function ContactQr({ size = 132, dark = false }: { size?: number; dark?: boolean }) {
+  const contact = {
+    whatsapp: { label: "Scan to chat on WhatsApp", caption: "Chat on WhatsApp" },
+    email: { label: "Scan to email us", caption: "Email us" },
+    page: { label: "Scan to open the contact page", caption: "Start a project" },
+  }[contactChannel];
   const items = [
     { value: siteUrl, label: "Scan to open the website", caption: "Open on your phone" },
-    { value: waHref(waMessages.general()), label: "Scan to chat on WhatsApp", caption: "Chat on WhatsApp" },
+    {
+      value: contactChannel === "page" ? absoluteUrl("/contact/") : contactHref(waMessages.general()),
+      ...contact,
+    },
   ];
   return (
     <div className="flex flex-wrap gap-6">

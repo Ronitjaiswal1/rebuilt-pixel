@@ -1,4 +1,17 @@
-# To do: what only you can supply or decide
+# To do
+
+## After the AI and tech services pivot (Dec 2026)
+
+- [ ] **Contact details:** set `whatsappNumber` and/or `email` in `src/content/site.ts` (lines 19–20). Until then every "Start a project" button goes to `/contact/`, which lists the founder's GitHub.
+- [ ] Add a LinkedIn URL (`site.socials.linkedin`) and a founder photo and short story on `/about`.
+- [ ] Replace founder projects on `/work` with client case studies as they launch (with permission).
+- [ ] Optional: custom domain → set `NEXT_PUBLIC_BASE_PATH=` and `NEXT_PUBLIC_SITE_URL` in `.github/workflows/deploy-pages.yml`.
+- [ ] Update `scripts/qa-functional.mjs` for the static enquiry flow (it still expects `/api/enquiry`), then re-run Lighthouse.
+
+---
+
+## Earlier list (web-design studio era; some items no longer apply)
+
 
 Each item says where to make the change. Most are one line in `src/content/`.
 

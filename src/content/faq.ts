@@ -1,48 +1,48 @@
 /**
- * FAQ — each answer handles an objection found in research (docs/RESEARCH.md §3).
- * Shown on Home and Pricing, and emitted as FAQPage JSON-LD where shown.
+ * FAQ — each answer handles a common objection. Shown on Home and Pricing, and
+ * emitted as FAQPage JSON-LD where shown.
  */
 export type Faq = { q: string; a: string };
 
 export const faqs: Faq[] = [
   {
-    q: "Do I really need a website if I already have Instagram and WhatsApp?",
-    a: "Keep both. A website adds what they can't: it shows up on Google when people search for what you do, it holds your prices and packages in one place, and it sends enquiries straight into your WhatsApp. Think of it as the shop front your Instagram points to.",
+    q: "Do we actually need AI, or is this hype?",
+    a: "Often you don't. On the scoping call we look at the work you want to save and tell you honestly whether AI, a plain automation, or a spreadsheet fix is the right tool. We'd rather lose a project than build something that doesn't pay for itself.",
   },
   {
-    q: "How much does it cost, in total?",
-    a: "Launch is ₹7,999, Growth is ₹13,999 and Signature is ₹25,000. That's a one-time price for the design and build. The only extra is your domain and hosting, which we set up and charge at actuals, with the invoice shown. No hidden charges.",
+    q: "How do you stop an AI assistant from making things up?",
+    a: "We ground it in your own documents and make it cite the passage it used, so every answer can be checked. Before launch we test it against a set of real questions and give you the results, including the ones it gets wrong, and we set rules for what it should refuse to answer.",
+  },
+  {
+    q: "What does a project cost?",
+    a: "Business websites have fixed prices: ₹7,999, ₹13,999 or ₹25,000. AI, data and cloud projects depend on scope, so we quote them in writing after a free scoping call. The quote also estimates monthly running costs, such as AI usage and hosting, so there are no surprises later.",
   },
   {
     q: "How long does it take?",
-    a: "7 days for Launch, 12 for Growth and 25 for Signature. The clock starts once we have your content: your logo, photos, text and the details we ask for. If you need help with the text, tell us and we'll draft it with you.",
+    a: "Websites take 7, 12 or 25 days depending on the plan. A focused AI assistant or automation usually takes two to six weeks; larger ML or app projects are planned in milestones. You see a working demo every week, not only at the end.",
   },
   {
-    q: "Who owns the domain and the website?",
-    a: "You do. We register the domain in your name and set up hosting on your account. When the project is done you get all the logins. You're never stuck with us.",
+    q: "Is our data safe?",
+    a: "We only use the data a project needs, keep it in accounts you control wherever possible, and never use it to train anything outside your project. If your data must not leave your servers, we can use models that run on your own infrastructure.",
   },
   {
-    q: "Can I make changes after the site goes live?",
-    a: "Yes. Small edits are included during your support period: 1, 3 or 6 months depending on the plan. After that you can take a monthly care plan or ask for changes as you need them. Signature also includes an admin panel so you can update content yourself.",
+    q: "Who owns the code and the accounts?",
+    a: "You do. Code goes in your repository and cloud, domain and AI accounts are set up in your name. At handover you get every login plus a short guide to running it.",
   },
   {
-    q: "How will I update photos, prices or text?",
-    a: "On Launch and Growth, you send us the change on WhatsApp and we make it. Signature includes an admin panel and a training session, so you can edit pages, galleries and prices yourself.",
+    q: "Which AI models and tools do you use?",
+    a: "Whatever fits the job and your budget: hosted models from the major providers, open-source models you can run yourself, and classic machine learning where it beats a large model. We explain the trade-offs in plain words before you choose.",
+  },
+  {
+    q: "Can you work with our existing software?",
+    a: "Yes. Most of our AI work is adding features to tools a business already uses: a website, a CRM, Google Sheets, a database or an internal app. We connect through their APIs rather than asking you to switch.",
   },
   {
     q: "How do payments work?",
-    a: "We split the price into milestones: a part to start, and the balance before the site goes live. You can pay by UPI or bank transfer. You get an invoice for every payment.",
+    a: "We split the price into milestones: a part to start, the rest as each milestone is delivered. You can pay by UPI or bank transfer and get an invoice for every payment.",
   },
   {
-    q: "What happens after launch? Do you disappear?",
-    a: "No. Every plan includes support after launch, and we stay on WhatsApp for questions. If something breaks during your support period, we fix it.",
-  },
-  {
-    q: "Will people actually find my website on Google?",
-    a: "Every plan includes basic search setup: clear page titles, descriptions and a sitemap submitted to Google. Growth and Signature add local SEO and your Google Business Profile, which is what usually puts a local business on the map for \"near me\" searches. Nobody can honestly promise a #1 ranking, and we won't.",
-  },
-  {
-    q: "I need an online store or a booking system. Can you do that?",
-    a: "Yes, as a custom project. Signature already includes bookings with advance payment. For larger stores or web apps, message us what you need and we'll send a written quote before any work starts.",
+    q: "What happens after launch?",
+    a: "Every project includes a support period after launch. After that you can take a monthly care plan for updates, monitoring and small changes, or call us when you need us.",
   },
 ];

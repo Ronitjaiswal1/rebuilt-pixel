@@ -1,3 +1,9 @@
+/**
+ * Source of public/og/home.png (the social card). To regenerate it: copy this
+ * file to src/app/opengraph-image.tsx with `export default () => renderOg({...})`,
+ * run `next build`, copy out/opengraph-image to public/og/home.png, then delete
+ * the route again (GitHub Pages serves extensionless files with the wrong type).
+ */
 import { ImageResponse } from "next/og";
 import { join } from "node:path";
 import { readFile } from "node:fs/promises";
@@ -51,7 +57,7 @@ export function renderOg({ title, kicker, footer }: { title: string; kicker: str
         </div>
         <div style={{ display: "flex", justifyContent: "space-between", fontSize: 26, color: "#b4bccb" }}>
           <div>{footer}</div>
-          <div style={{ color: "#f6f3ec" }}>Chat on WhatsApp</div>
+          <div style={{ color: "#f6f3ec" }}>ronitjaiswal1.github.io/rebuilt-pixel</div>
         </div>
       </div>
     ),

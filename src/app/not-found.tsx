@@ -10,7 +10,7 @@ const links = [
   { href: "/", label: "Home" },
   { href: "/pricing", label: "Pricing" },
   { href: "/services", label: "Services" },
-  { href: "/for/photographers", label: "For studios" },
+  { href: "/work", label: "Our work" },
   { href: "/contact", label: "Contact" },
 ];
 
@@ -35,7 +35,7 @@ export default function NotFound() {
             ))}
           </ul>
           <div className="mt-10">
-            <WhatsAppButton>Ask us on WhatsApp</WhatsAppButton>
+            <WhatsAppButton />
           </div>
         </div>
       </main>

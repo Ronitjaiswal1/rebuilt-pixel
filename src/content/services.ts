@@ -1,12 +1,5 @@
-/** The seven services. Order here is the order on the site. */
-export type ServiceId =
-  | "websites"
-  | "redesign"
-  | "landing-pages"
-  | "seo-gbp"
-  | "care"
-  | "branding"
-  | "custom";
+/** The four service lines. Order here is the order on the site. */
+export type ServiceId = "ai" | "web" | "data" | "cloud";
 
 export type Service = {
   id: ServiceId;
@@ -14,81 +7,83 @@ export type Service = {
   short: string;
   body: string;
   includes: string[];
+  /** Typical deliverables, shown as a checklist on the Services page. */
+  deliverables: string[];
   pricing: string;
   /** Icon key from components/ui/icons */
-  icon: "browser" | "refresh" | "target" | "pin" | "shield" | "palette" | "puzzle";
-  cta: { label: string; kind: "plans" | "whatsapp" };
+  icon: "spark" | "browser" | "chart" | "cloud";
+  cta: { label: string; kind: "plans" | "contact" };
+  /** Case-study ids (content/case-studies.ts) that show this capability. */
+  proof: string[];
 };
 
 export const services: Service[] = [
   {
-    id: "websites",
-    name: "Website design and development",
-    short: "Your full business website on a fixed-price plan.",
-    body: "Pick a plan, send us your content, and get a fast, mobile-first website in 7 to 25 days. Fixed price, agreed upfront.",
-    includes: ["Design and build", "WhatsApp and enquiry form", "Search-ready setup", "Support after launch"],
-    pricing: "₹7,999, ₹13,999 or ₹25,000",
+    id: "ai",
+    name: "AI solutions",
+    short: "Assistants, document search and automations that do real work.",
+    body: "We build AI that is useful on day one: assistants that answer from your own documents and cite their sources, automations that take repetitive work off your team, and AI features added to the software you already run. Every build ships with a test set, so you can see how well it works before you rely on it.",
+    includes: ["AI assistants and chatbots", "Search over your documents (RAG)", "Workflow automation", "AI features in existing apps"],
+    deliverables: [
+      "A working assistant or automation, connected to your data",
+      "An evaluation set and a report on how accurate it is",
+      "Guardrails: what it will and won't answer",
+      "Clear running costs, estimated before we start",
+    ],
+    pricing: "Custom quote after a free scoping call",
+    icon: "spark",
+    cta: { label: "Scope an AI project", kind: "contact" },
+    proof: ["techdoc", "evidence-engine"],
+  },
+  {
+    id: "web",
+    name: "Web and app development",
+    short: "Websites, web apps and Android apps, built fast and built to last.",
+    body: "From a business website on a fixed-price plan to a full web app with logins, payments and an admin panel, or an Android app. We build on modern, well-supported stacks (Next.js, React, FastAPI, Kotlin), test what we ship, and hand over the code and every login.",
+    includes: ["Business websites", "Web apps and dashboards", "Android apps", "Admin panels and CMS"],
+    deliverables: [
+      "Fast, accessible, mobile-first front end",
+      "Back end and database where you need one",
+      "Automated tests and a deploy pipeline",
+      "Code, domain and accounts in your name",
+    ],
+    pricing: "Websites from ₹7,999 · apps quoted per project",
     icon: "browser",
-    cta: { label: "Compare the plans", kind: "plans" },
+    cta: { label: "Compare the website plans", kind: "plans" },
+    proof: ["tnp-cell", "tally-tide"],
   },
   {
-    id: "redesign",
-    name: "Website redesign",
-    short: "Turn a slow, dated site into one you're proud to share.",
-    body: "We rebuild your existing site on a modern, fast setup, keep what works, and carry over your content and search rankings carefully.",
-    includes: ["Audit of the current site", "New design and build", "Content moved across", "Redirects so links keep working"],
-    pricing: "Priced on the plan that fits",
-    icon: "refresh",
-    cta: { label: "Ask about a redesign", kind: "whatsapp" },
+    id: "data",
+    name: "Data and machine learning",
+    short: "Computer vision, forecasting, matching and dashboards.",
+    body: "When the answer is in your data, we build the model and the pipeline around it: computer vision on camera feeds, forecasting, matching messy records across sources, and dashboards your team will actually open. We measure results on held-out data and tell you plainly what the numbers do and don't mean.",
+    includes: ["Computer vision", "Forecasting", "Record matching and data cleaning", "Dashboards and reports"],
+    deliverables: [
+      "A model trained and validated on your data",
+      "A repeatable pipeline, not a one-off notebook",
+      "Results on held-out data, with honest caveats",
+      "A dashboard or API your team can use",
+    ],
+    pricing: "Custom quote after a free scoping call",
+    icon: "chart",
+    cta: { label: "Talk about your data", kind: "contact" },
+    proof: ["entity-resolution", "traffic"],
   },
   {
-    id: "landing-pages",
-    name: "Landing pages",
-    short: "One focused page for a campaign, offer or ad.",
-    body: "A single page with one job: turn ad clicks into WhatsApp chats or form enquiries. Built to load fast on mobile data.",
-    includes: ["Conversion-focused layout", "WhatsApp and form", "Analytics events", "Ad-ready speed"],
-    pricing: "Quoted on WhatsApp",
-    icon: "target",
-    cta: { label: "Plan a landing page", kind: "whatsapp" },
-  },
-  {
-    id: "seo-gbp",
-    name: "SEO and Google Business Profile",
-    short: "Show up when people nearby search for what you do.",
-    body: "We set up and tune your Google Business Profile and the local search basics on your site, so you appear for searches like \"salon near me\".",
-    includes: ["Google Business Profile setup", "Local keywords and page titles", "Search Console setup", "Map and listing checks"],
-    pricing: "Included from Growth, or quoted separately",
-    icon: "pin",
-    cta: { label: "Get found locally", kind: "whatsapp" },
-  },
-  {
-    id: "care",
-    name: "Website care and maintenance",
-    short: "Updates, backups, security and small edits, every month.",
-    body: "We keep your site updated, backed up and secure, and make small changes when you need them. You message us; we handle it.",
-    includes: ["Monthly updates", "Backups", "Security checks", "Small content edits"],
-    pricing: "Monthly plan, quoted on WhatsApp",
-    icon: "shield",
-    cta: { label: "Ask about care plans", kind: "whatsapp" },
-  },
-  {
-    id: "branding",
-    name: "Branding basics",
-    short: "A tidy logo and a simple brand kit for your website.",
-    body: "We refine your existing logo and set your colours and fonts, so your website, WhatsApp profile and Instagram look like one business.",
-    includes: ["Logo refinement", "Colour palette", "Font pairing", "Simple brand kit file"],
-    pricing: "Quoted on WhatsApp",
-    icon: "palette",
-    cta: { label: "Talk about branding", kind: "whatsapp" },
-  },
-  {
-    id: "custom",
-    name: "Custom projects",
-    short: "Online stores, booking systems and web apps.",
-    body: "Need something bigger than a website? Tell us what you have in mind and we'll send a clear, written quote before any work starts.",
-    includes: ["Online stores", "Booking systems", "Web apps", "Integrations"],
-    pricing: "Custom quote",
-    icon: "puzzle",
-    cta: { label: "Get a custom quote", kind: "whatsapp" },
+    id: "cloud",
+    name: "Cloud and DevOps",
+    short: "Deploys, CI/CD, Docker and cloud setup that keep running.",
+    body: "We containerise your app, set up automated testing and deployment, and move it to the cloud that fits your budget, from free tiers to Google Cloud Run. Then we keep it patched, backed up and monitored, so a release is a button press, not a weekend.",
+    includes: ["Docker and containers", "CI/CD pipelines", "Cloud setup (GCP, Vercel, Hugging Face)", "Maintenance and monitoring"],
+    deliverables: [
+      "One-command builds with Docker",
+      "GitHub Actions for tests and deploys",
+      "Secrets, backups and access set up properly",
+      "A short runbook your team can follow",
+    ],
+    pricing: "Fixed quote per setup · monthly care available",
+    icon: "cloud",
+    cta: { label: "Plan a cloud setup", kind: "contact" },
+    proof: ["tnp-cell", "evidence-engine"],
   },
 ];

@@ -1,10 +1,12 @@
 "use client";
 
+import Link from "next/link";
 import type { ReactNode } from "react";
 import { useClientName } from "@/hooks/use-client-name";
-import { waHref, waMessages } from "@/lib/whatsapp";
+import { waMessages } from "@/lib/whatsapp";
+import { contactChannel, contactHref, contactLabel } from "@/lib/contact";
 import type { PlanId } from "@/content/plans";
-import { WhatsAppGlyph } from "./icons";
+import { ArrowRight, Mail, WhatsAppGlyph } from "./icons";
 
 export type WaIntent =
   | { type: "general" }
@@ -12,7 +14,6 @@ export type WaIntent =
   | { type: "service"; service: string }
   | { type: "custom" }
   | { type: "page"; page: string }
-  | { type: "photographers" }
   | { type: "demo" };
 
 export function waMessageFor(intent: WaIntent, client?: string): string {
@@ -25,8 +26,6 @@ export function waMessageFor(intent: WaIntent, client?: string): string {
       return waMessages.custom(client);
     case "page":
       return waMessages.page(intent.page, client);
-    case "photographers":
-      return waMessages.photographers(client);
     case "demo":
       return waMessages.demo(client);
     default:
@@ -45,35 +44,55 @@ type Props = {
 };
 
 /**
- * WhatsApp click-to-chat. The prefilled message names the plan, service or
- * page, and the prospect's name in Pitch mode.
+ * The site's main call to action. It uses whichever contact channel is set in
+ * content/site.ts: WhatsApp (prefilled message naming the plan, service or
+ * page), else email (same message as the body), else a link to /contact.
+ * The default label follows the channel ("Chat on WhatsApp", "Email us",
+ * "Start a project").
  */
 export function WhatsAppButton({
   intent = { type: "general" },
-  children = "Chat on WhatsApp",
+  children,
   className = "",
   size = "md",
-  variant = "whatsapp",
+  variant,
   icon = true,
   magnetic = false,
 }: Props) {
   const client = useClientName();
-  const href = waHref(waMessageFor(intent, client || undefined));
+  const message = waMessageFor(intent, client || undefined);
+  const resolvedVariant = variant ?? (contactChannel === "whatsapp" ? "whatsapp" : "primary");
   const sizeClass = size === "sm" ? "btn-sm" : size === "lg" ? "btn-lg" : "";
-  const cls = variant === "link" ? `link-arrow ${className}` : `btn btn-${variant} ${sizeClass} ${className}`;
+  const cls =
+    resolvedVariant === "link" ? `link-arrow ${className}` : `btn btn-${resolvedVariant} ${sizeClass} ${className}`;
+  const label = children ?? contactLabel;
+  const iconSize = size === "lg" ? 22 : 20;
 
+  if (contactChannel === "page") {
+    return (
+      <Link href="/contact" className={cls} data-magnetic={magnetic ? "" : undefined} data-cursor="link">
+        <span>{label}</span>
+        {icon ? <ArrowRight size={iconSize - 2} /> : null}
+      </Link>
+    );
+  }
+
+  const isWa = contactChannel === "whatsapp";
   return (
     <a
-      href={href}
-      target="_blank"
-      rel="noopener noreferrer"
+      href={contactHref(message)}
+      target={isWa ? "_blank" : undefined}
+      rel={isWa ? "noopener noreferrer" : undefined}
       className={cls}
       data-magnetic={magnetic ? "" : undefined}
       data-cursor="link"
     >
-      {icon ? <WhatsAppGlyph size={size === "lg" ? 22 : 20} /> : null}
-      <span>{children}</span>
-      <span className="sr-only"> (opens WhatsApp)</span>
+      {icon ? isWa ? <WhatsAppGlyph size={iconSize} /> : <Mail size={iconSize} /> : null}
+      <span>{label}</span>
+      <span className="sr-only">{isWa ? " (opens WhatsApp)" : " (opens your email app)"}</span>
     </a>
   );
 }
+
+/** Alias with a channel-neutral name, for new code. */
+export const ContactButton = WhatsAppButton;

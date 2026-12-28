@@ -85,9 +85,7 @@ export function Header() {
 
             <div className="flex items-center gap-1 sm:gap-2">
               <ThemeToggle />
-              <WhatsAppButton size="sm" className="hidden sm:inline-flex" magnetic>
-                Chat on WhatsApp
-              </WhatsAppButton>
+              <WhatsAppButton size="sm" className="hidden sm:inline-flex" magnetic />
               <button
                 ref={menuButtonRef}
                 type="button"
@@ -142,17 +140,15 @@ export function Header() {
               ))}
             </ul>
             <Link
-              href="/for/photographers"
+              href="/work"
               onClick={closeMenu}
               className="mt-6 inline-flex min-h-11 items-center text-step-0 font-semibold text-accent-text"
             >
-              For photo and video studios →
+              See what we&apos;ve built →
             </Link>
           </nav>
           <div className="pb-[max(1.5rem,env(safe-area-inset-bottom))] pt-6">
-            <WhatsAppButton size="lg" className="w-full">
-              Chat on WhatsApp
-            </WhatsAppButton>
+            <WhatsAppButton size="lg" className="w-full" />
             <p className="mt-3 text-center text-step--1 text-muted">{site.responseTimeShort}</p>
           </div>
         </div>

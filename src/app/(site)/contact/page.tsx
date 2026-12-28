@@ -1,11 +1,12 @@
 import { contactPage } from "@/content/pages";
 import { site } from "@/content/site";
 import { pageMeta } from "@/lib/metadata";
+import { hasDirectChannel } from "@/lib/contact";
 import { SplitHeadline } from "@/components/ui/split-headline";
 import { WhatsAppButton } from "@/components/ui/whatsapp-button";
 import { EnquiryForm } from "@/components/forms/enquiry-form";
-import { Clock, Mail, MapPin } from "@/components/ui/icons";
-import { ContactQr } from "@/components/pitch/contact-qr";
+import { ContactOptions } from "@/components/sections/contact-options";
+import { Clock, MapPin } from "@/components/ui/icons";
 
 export const metadata = pageMeta({ ...contactPage.meta, path: "/contact" });
 
@@ -19,35 +20,29 @@ export default function ContactPage() {
           <p className="lede rise mt-6" style={{ ["--delay" as string]: "380ms" }}>
             {contactPage.intro}
           </p>
-          <div className="rise mt-10" style={{ ["--delay" as string]: "460ms" }} data-wa-hide>
-            <WhatsAppButton size="lg" intent={{ type: "page", page: "contact" }} magnetic>
-              Chat on WhatsApp
-            </WhatsAppButton>
+          {hasDirectChannel ? (
+            <div className="rise mt-10" style={{ ["--delay" as string]: "460ms" }} data-wa-hide>
+              <WhatsAppButton size="lg" intent={{ type: "page", page: "contact" }} magnetic />
+            </div>
+          ) : null}
+          <div className="rise mt-10" style={{ ["--delay" as string]: "500ms" }}>
+            <h2 className="eyebrow">Reach us</h2>
+            <div className="mt-4">
+              <ContactOptions />
+            </div>
           </div>
           <ul className="mt-10 space-y-4 text-step--1">
             <li className="flex items-start gap-3">
               <Clock className="mt-0.5 shrink-0 text-accent-text" />
               <span>{site.responseTime}</span>
             </li>
-            {site.email ? (
-              <li className="flex items-start gap-3">
-                <Mail className="mt-0.5 shrink-0 text-accent-text" />
-                <a href={`mailto:${site.email}`} className="underline underline-offset-4">
-                  {site.email}
-                </a>
-              </li>
-            ) : null}
             <li className="flex items-start gap-3">
               <MapPin className="mt-0.5 shrink-0 text-accent-text" />
               <span>
-                {site.city ? `Based in ${site.city}. ` : ""}Working with businesses across {site.country}, online and
-                on WhatsApp.
+                {site.city ? `Based in ${site.city}. ` : ""}Working with teams across {site.country} and remotely.
               </span>
             </li>
           </ul>
-          <div className="mt-10 hidden lg:block">
-            <ContactQr />
-          </div>
         </div>
         <div className="lg:col-span-6 lg:col-start-7">
           <div className="rounded-lg border border-line bg-surface p-6 sm:p-10">

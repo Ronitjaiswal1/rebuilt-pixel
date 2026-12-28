@@ -4,10 +4,11 @@ import { ArrowRight, ArrowUpRight } from "@/components/ui/icons";
 import { industries } from "@/content/industries";
 
 export function IndustryGrid({ showNeeds = false }: { showNeeds?: boolean }) {
-  const [featured, ...rest] = industries;
+  const featured = industries[0]?.featured ? industries[0] : undefined;
+  const rest = featured ? industries.slice(1) : industries;
   return (
     <div className="grid gap-5 lg:grid-cols-12">
-      {featured.featured ? (
+      {featured?.featured ? (
         <Link
           href={featured.featured.href}
           className="group relative isolate flex min-h-[26rem] flex-col justify-end overflow-hidden rounded-lg p-6 text-[#f6f3ec] no-underline sm:p-8 lg:col-span-5 lg:row-span-2 lg:min-h-full"
@@ -32,11 +33,11 @@ export function IndustryGrid({ showNeeds = false }: { showNeeds?: boolean }) {
           <h3 className="display mt-4 text-step-4">{featured.name}</h3>
           <p className="mt-3 max-w-[40ch] text-step-0 text-[#f6f3ec]/85">{featured.line}</p>
           <span className="link-arrow mt-4 text-step-0">
-            See what we build for studios <ArrowUpRight />
+            See what we build <ArrowUpRight />
           </span>
         </Link>
       ) : null}
-      <ul className="grid gap-px overflow-hidden rounded-lg border border-line bg-line sm:grid-cols-2 lg:col-span-7" data-reveal-stagger>
+      <ul className={`grid gap-px overflow-hidden rounded-lg border border-line bg-line sm:grid-cols-2 ${featured ? "lg:col-span-7" : "lg:col-span-12 lg:grid-cols-3 sm:[&>li:last-child:nth-child(odd)]:col-span-2 lg:[&>li:last-child:nth-child(odd)]:col-span-1 lg:[&>li:last-child:nth-child(3n+1)]:col-span-3"}`} data-reveal-stagger>
         {rest.map((ind) => (
           <li key={ind.id} className="bg-surface p-6 sm:p-7">
             <h3 className="heading text-step-2">{ind.name}</h3>
@@ -54,9 +55,9 @@ export function IndustryGrid({ showNeeds = false }: { showNeeds?: boolean }) {
         ))}
       </ul>
       {!showNeeds ? (
-        <div className="lg:col-span-7 lg:col-start-6">
+        <div className={featured ? "lg:col-span-7 lg:col-start-6" : "lg:col-span-12"}>
           <Link href="/industries" className="link-arrow text-step--1">
-            How we tailor sites by industry <ArrowRight size={16} />
+            How we tailor our work by industry <ArrowRight size={16} />
           </Link>
         </div>
       ) : null}

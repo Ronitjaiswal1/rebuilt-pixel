@@ -14,8 +14,8 @@ export default function IndustriesPage() {
         <div className="container-x">
           <IndustryGrid showNeeds />
           <p className="mt-10 max-w-2xl text-step--1 text-muted">
-            Don&apos;t see your business? Most of what we build works for any business that gets customers through
-            enquiries. Message us and we&apos;ll tell you honestly whether we&apos;re a good fit.
+            Don&apos;t see your industry? Most of what we build works for any team with repetitive work, documents or
+            data. Tell us about yours and we&apos;ll say honestly whether we&apos;re a good fit.
           </p>
         </div>
       </section>

@@ -8,7 +8,7 @@ import { whatYouGet } from "@/content/site";
 export function ProofStrip() {
   const items = [...whatYouGet, ...whatYouGet];
   return (
-    <section aria-label="What every website includes" className="marquee-pause overflow-hidden border-y border-line bg-surface py-5">
+    <section aria-label="What we build" className="marquee-pause overflow-hidden border-y border-line bg-surface py-5">
       <ul className="sr-only">
         {whatYouGet.map((t) => (
           <li key={t}>{t}</li>

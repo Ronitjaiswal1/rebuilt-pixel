@@ -6,7 +6,10 @@
 import { plans, domainHostingNote } from "@/content/plans";
 import { site } from "@/content/site";
 import { groupINR } from "@/lib/format";
-import { waHref, waMessages } from "@/lib/whatsapp";
+import { waMessages } from "@/lib/whatsapp";
+import { contactChannel, contactHref } from "@/lib/contact";
+import { withBase } from "@/lib/base-path";
+import { absoluteUrl } from "@/lib/site-url";
 
 type RGB = readonly [number, number, number];
 const INK: RGB = [14 / 255, 24 / 255, 48 / 255];
@@ -24,7 +27,7 @@ export async function buildPlanPdf({ client, siteUrl }: { client: string; siteUr
   ]);
   const fontkit = (fontkitMod as { default?: unknown }).default ?? fontkitMod;
   const [display, regular, semibold] = await Promise.all(
-    ["/fonts/Fraunces-Display.ttf", "/fonts/InstrumentSans-Regular.ttf", "/fonts/InstrumentSans-SemiBold.ttf"].map(
+    ["/fonts/Fraunces-Display.ttf", "/fonts/InstrumentSans-Regular.ttf", "/fonts/InstrumentSans-SemiBold.ttf"].map(withBase).map(
       (u) =>
         fetch(u).then((r) => {
           if (!r.ok) throw new Error(`Font failed: ${u}`);
@@ -158,7 +161,7 @@ export async function buildPlanPdf({ client, siteUrl }: { client: string; siteUr
     ny -= 11;
   }
   ny -= 22;
-  page.drawText("Next step: message us on WhatsApp.", { x: M, y: ny, size: 14, font: fDisplay, color: c(INK) });
+  page.drawText(contactChannel === "whatsapp" ? "Next step: message us on WhatsApp." : contactChannel === "email" ? "Next step: email us." : "Next step: tell us about your project.", { x: M, y: ny, size: 14, font: fDisplay, color: c(INK) });
   ny -= 16;
   const contact = [siteUrl.replace(/^https?:\/\//, ""), site.whatsappNumber ? `WhatsApp +${site.whatsappNumber}` : "", site.email]
     .filter(Boolean)
@@ -166,7 +169,7 @@ export async function buildPlanPdf({ client, siteUrl }: { client: string; siteUr
   page.drawText(contact, { x: M, y: ny, size: 9, font: fBody, color: c(MUTED) });
 
   // QR to WhatsApp
-  const qr = QR.create(waHref(waMessages.general(client || undefined)), { errorCorrectionLevel: "M" });
+  const qr = QR.create(contactChannel === "page" ? absoluteUrl("/contact/") : contactHref(waMessages.general(client || undefined)), { errorCorrectionLevel: "M" });
   const n = qr.modules.size;
   const qs = 96;
   const cell = qs / n;
@@ -183,7 +186,7 @@ export async function buildPlanPdf({ client, siteUrl }: { client: string; siteUr
           height: cell + 0.05,
           color: c(INK),
         });
-  const cap = "Scan to chat on WhatsApp";
+  const cap = contactChannel === "whatsapp" ? "Scan to chat on WhatsApp" : contactChannel === "email" ? "Scan to email us" : "Scan to start a project";
   page.drawText(cap, { x: qx + qs / 2 - fBody.widthOfTextAtSize(cap, 7.5) / 2, y: qy - 18, size: 7.5, font: fBody, color: c(MUTED) });
 
   const bytes = await pdf.save();

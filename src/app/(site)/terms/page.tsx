@@ -7,20 +7,20 @@ import { LegalPage } from "@/components/sections/legal-page";
 
 export const metadata = pageMeta({
   title: "Terms",
-  description: "Plain-language terms for Rebuilt Pixel website projects: prices, payments, revisions, ownership and support.",
+  description: "Plain-language terms for Rebuilt Pixel projects: prices, payments, revisions, ownership and support.",
   path: "/terms",
 });
 
 export default function TermsPage() {
   return (
-    <LegalPage title="Terms" updated="14 November 2026">
+    <LegalPage title="Terms" updated="28 December 2026">
       <p>
-        These terms apply when you hire {site.name} to design or build a website. Before we start, we confirm your
-        plan, price and timeline in writing (usually on WhatsApp and by invoice). If anything in that written
-        confirmation differs from these terms, the written confirmation applies.
+        These terms apply when you hire {site.name} to build a website, app, AI, data or cloud system. Before we
+        start, we confirm the scope, price and timeline in writing (a proposal or plan confirmation, and an invoice).
+        If anything in that written confirmation differs from these terms, the written confirmation applies.
       </p>
 
-      <h2>Plans and prices</h2>
+      <h2>Website plans</h2>
       <ul>
         {plans.map((p) => (
           <li key={p.id}>
@@ -30,20 +30,21 @@ export default function TermsPage() {
         ))}
       </ul>
       <p>
-        {domainHostingNote} Full details are on the <Link href="/pricing">pricing page</Link>. Custom projects are
-        quoted separately in writing.
+        {domainHostingNote} Full details are on the <Link href="/pricing">pricing page</Link>. AI, data, cloud and
+        custom projects are quoted separately in writing.
       </p>
 
       <h2>Payments</h2>
       <p>
-        Payment is made in milestones: a part to start the work, and the balance before the site goes live. We accept
+        Payment is made in milestones: a part to start the work, and the rest as milestones are delivered (for websites, the balance before the site goes live). We accept
         UPI and bank transfer and issue an invoice for every payment. The exact split is confirmed before we start.
       </p>
 
       <h2>Timelines</h2>
       <p>
-        Delivery times are counted in days from when we receive your content (logo, photos, text and details from our
-        checklist). Delays in content or feedback move the delivery date by the same amount.
+        Website delivery times are counted in days from when we receive your content (logo, photos, text and details
+        from our checklist). Other projects follow the timeline in their proposal. Delays in content, data access or
+        feedback move the delivery date by the same amount.
       </p>
 
       <h2>Revisions and scope</h2>
@@ -55,9 +56,9 @@ export default function TermsPage() {
 
       <h2>Ownership</h2>
       <ul>
-        <li>Your domain is registered in your name, and hosting is set up on your account.</li>
+        <li>Domains, hosting, cloud and AI accounts are set up in your name wherever possible.</li>
         <li>
-          Once paid in full, the design and content of your website belong to you. We may show the finished site in our
+          Once paid in full, the code, design and content we create for you belong to you. We may show the finished site in our
           portfolio unless you ask us not to.
         </li>
         <li>
@@ -65,6 +66,12 @@ export default function TermsPage() {
           we use licensed or free-licence sources.
         </li>
       </ul>
+
+      <h2>AI systems</h2>
+      <p>
+        AI and machine-learning systems can make mistakes. We test them before launch and share the results, but you
+        remain responsible for how their output is used, and we recommend a human check for important decisions.
+      </p>
 
       <h2>Support</h2>
       <p>
@@ -81,7 +88,7 @@ export default function TermsPage() {
 
       <h2>Contact</h2>
       <p>
-        Questions about these terms? Message us on WhatsApp{site.email ? ` or email ${site.email}` : ""}.
+        Questions about these terms? Reach us through the <Link href="/contact">contact page</Link>.
       </p>
     </LegalPage>
   );

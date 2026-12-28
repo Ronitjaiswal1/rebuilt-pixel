@@ -1,10 +1,10 @@
 "use client";
 
-import Image, { type StaticImageData } from "next/image";
 import Link from "next/link";
 import { useCallback, useEffect, useRef, useState, type ReactNode } from "react";
 import { pitch } from "@/content/pitch";
-import { plans, domainHostingShort } from "@/content/plans";
+import { plans, domainHostingShort, engagements } from "@/content/plans";
+import { caseStudies } from "@/content/case-studies";
 import { steps } from "@/content/process";
 import { groupINR } from "@/lib/format";
 import { CLIENT_NAME_MAX, setClientName } from "@/lib/client-name";
@@ -16,12 +16,11 @@ import { PlanSummaryDownload } from "./plan-summary-download";
 
 type Props = {
   qrSite: ReactNode;
-  qrWhatsApp: ReactNode;
-  demoLaptop: StaticImageData;
-  demoPhone: StaticImageData;
+  qrContact: ReactNode;
+  qrContactCaption: string;
 };
 
-const SLIDES = ["Cover", "The problem", "What we build", "Demo", "Plans", "How we work", "Next step"] as const;
+const SLIDES = ["Cover", "The problem", "What we build", "Proof of work", "Pricing", "How we work", "Next step"] as const;
 
 function toggleFullscreen() {
   if (document.fullscreenElement) void document.exitFullscreen();
@@ -40,7 +39,7 @@ function Title({ children, className = "" }: { children: ReactNode; className?: 
   );
 }
 
-export function PitchDeck({ qrSite, qrWhatsApp, demoLaptop, demoPhone }: Props) {
+export function PitchDeck({ qrSite, qrContact, qrContactCaption }: Props) {
   const [index, setIndex] = useState(0);
   const client = useClientName();
   const total = SLIDES.length;
@@ -174,38 +173,37 @@ export function PitchDeck({ qrSite, qrWhatsApp, demoLaptop, demoPhone }: Props) 
         );
       case 3:
         return (
-          <div className="grid items-center gap-12 lg:grid-cols-12">
-            <div className="lg:col-span-5">
-              <Kicker>{pitch.demo.kicker}</Kicker>
-              <Title className="text-step-6">{pitch.demo.title}</Title>
-              <p className="lede fade-up mt-6" style={{ ["--delay" as string]: "140ms" }}>
-                {pitch.demo.body}
-              </p>
-              {/* Plain <a>: a full navigation is served from the offline cache. */}
-              <a href="/demo/studio" className="btn btn-accent btn-lg fade-up mt-10" style={{ ["--delay" as string]: "220ms" }}>
-                <span>{pitch.demo.cta}</span>
-                <ArrowUpRight />
-              </a>
-              <p className="mt-4 text-step--1 text-muted">
-                <span className="tag-concept mr-2 align-middle">Concept design</span>Fictional studio
-              </p>
-            </div>
-            <a href="/demo/studio" className="fade-up relative block lg:col-span-7" style={{ ["--delay" as string]: "160ms" }} aria-label="Open the live demo">
-              <div className="rounded-t-[16px] bg-[#05080f] p-[2%] ring-1 ring-white/10">
-                <Image src={demoLaptop} alt="Studio concept on a laptop" sizes="(min-width:1024px) 55vw, 90vw" quality={70} placeholder="blur" className="h-auto w-full rounded-[3px]" />
-              </div>
-              <div className="mx-[-5%] h-3 rounded-b-xl bg-gradient-to-b from-[#cfd2d8] to-[#9aa0aa]" />
-              <div className="absolute -bottom-6 -left-4 w-[26%] rounded-[22px] bg-[#05080f] p-[1.2%] ring-1 ring-white/10">
-                <Image src={demoPhone} alt="Studio concept on a phone" sizes="200px" quality={70} placeholder="blur" className="h-auto w-full rounded-[18px]" />
-              </div>
-            </a>
-          </div>
+          <>
+            <Kicker>{pitch.demo.kicker}</Kicker>
+            <Title className="max-w-[20ch] text-step-6">{pitch.demo.title}</Title>
+            <ul className="mt-12 grid gap-4 md:grid-cols-3">
+              {caseStudies.slice(0, 3).map((c, k) => (
+                <li
+                  key={c.id}
+                  className="fade-up rounded-lg border border-line bg-surface p-6"
+                  style={{ ["--delay" as string]: `${140 + k * 90}ms` }}
+                >
+                  <p className="text-step--1 text-muted">{c.context}</p>
+                  <p className="heading mt-2 text-step-2">{c.title}</p>
+                  <p className="num mt-6 font-display text-step-5 leading-none text-accent-text">{c.results[0].value}</p>
+                  <p className="mt-2 text-step--1 text-muted">{c.results[0].label}</p>
+                </li>
+              ))}
+            </ul>
+            <p className="fade-up mt-6 max-w-3xl text-step--1 text-muted" style={{ ["--delay" as string]: "420ms" }}>
+              {pitch.demo.body} Built by our founder; not client projects.
+            </p>
+            <Link href="/work" className="btn btn-accent btn-lg fade-up mt-8" style={{ ["--delay" as string]: "460ms" }}>
+              <span>{pitch.demo.cta}</span>
+              <ArrowUpRight />
+            </Link>
+          </>
         );
       case 4:
         return (
           <>
             <Kicker>{client ? `${pitch.plans.kicker} · Prepared for ${client}` : pitch.plans.kicker}</Kicker>
-            <Title>{pitch.plans.title}</Title>
+            <Title className="max-w-[22ch] text-step-6">{pitch.plans.title}</Title>
             <ul className="mt-12 grid gap-4 md:grid-cols-3">
               {plans.map((p, k) => (
                 <li
@@ -226,8 +224,18 @@ export function PitchDeck({ qrSite, qrWhatsApp, demoLaptop, demoPhone }: Props) 
               ))}
             </ul>
             <p className="fade-up mt-8 text-step-0 text-muted" style={{ ["--delay" as string]: "420ms" }}>
-              One-time price. {domainHostingShort}, invoice shown.
+              Websites: one-time price. {domainHostingShort}, invoice shown.
             </p>
+            <ul className="mt-8 grid gap-4 md:grid-cols-3">
+              {engagements.map((e) => (
+                <li key={e.name} className="fade-up border-t border-line pt-4">
+                  <p className="font-semibold">
+                    {e.name} · <span className="text-accent-text">{e.price}</span>
+                  </p>
+                  <p className="mt-1 text-step--1 text-muted">{e.body}</p>
+                </li>
+              ))}
+            </ul>
           </>
         );
       case 5:
@@ -266,14 +274,14 @@ export function PitchDeck({ qrSite, qrWhatsApp, demoLaptop, demoPhone }: Props) 
                 ))}
               </ul>
               <div className="fade-up mt-10 flex flex-wrap items-center gap-4" style={{ ["--delay" as string]: "240ms" }}>
-                <WhatsAppButton size="lg">Chat on WhatsApp</WhatsAppButton>
+                <WhatsAppButton size="lg" />
                 <PlanSummaryDownload variant="ghost" />
               </div>
             </div>
             <div className="fade-up flex flex-wrap items-start gap-8 lg:col-span-4 lg:col-start-9 lg:justify-end" style={{ ["--delay" as string]: "200ms" }}>
               <figure className="m-0 text-center">
-                <div className="inline-block rounded-lg bg-white p-2">{qrWhatsApp}</div>
-                <figcaption className="mt-2 text-step--1 font-semibold">Scan to chat on WhatsApp</figcaption>
+                <div className="inline-block rounded-lg bg-white p-2">{qrContact}</div>
+                <figcaption className="mt-2 text-step--1 font-semibold">{qrContactCaption}</figcaption>
               </figure>
               <figure className="m-0 text-center">
                 <div className="inline-block rounded-lg bg-white p-2">{qrSite}</div>

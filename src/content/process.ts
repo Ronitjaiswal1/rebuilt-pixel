@@ -3,42 +3,42 @@ export type Step = { n: string; title: string; body: string; when: string };
 export const steps: Step[] = [
   {
     n: "01",
-    title: "Chat",
-    when: "Day 0",
-    body: "Message us on WhatsApp. We ask a few questions about your business, suggest the right plan and confirm the price in writing.",
+    title: "Scope",
+    when: "Week 0",
+    body: "A free call about the problem, your data and your tools. We tell you honestly what's worth building and what isn't.",
   },
   {
     n: "02",
-    title: "Content",
-    when: "Day 1",
-    body: "You send your logo, photos and details using a simple checklist. We help with the text if you need it. The delivery clock starts here.",
+    title: "Proposal",
+    when: "Within days",
+    body: "A written proposal: what we'll build, how we'll measure it, the timeline, the price and the expected running costs.",
   },
   {
     n: "03",
-    title: "Design and build",
-    when: "Days 2 to 20",
-    body: "We design and build your site and share a preview link. You give feedback on WhatsApp, and we make the revisions in your plan.",
+    title: "Build",
+    when: "Weekly demos",
+    body: "We build in short cycles and show you a working demo every week. You give feedback; we adjust before it's expensive to change.",
   },
   {
     n: "04",
     title: "Launch",
-    when: "Day 7, 12 or 25",
-    body: "We connect your domain, set up search and analytics, and hand over every login. Your support period starts on launch day.",
+    when: "Handover",
+    body: "We deploy, run the final tests, hand over the code and every login, and walk your team through it. Support starts on launch day.",
   },
 ];
 
 export const whatWeNeed = [
-  "Your logo, if you have one (we can tidy it up)",
-  "Photos of your work, space, team or products",
-  "Your services or menu, with prices if you want them shown",
-  "Address, timings, phone and WhatsApp number",
-  "Links to your Instagram, Google listing or other profiles",
-  "Two or three websites you like, for style direction",
+  "A clear description of the problem, or the work you want to save",
+  "Access to sample data or documents (we sign an NDA if needed)",
+  "One person on your side who can answer questions each week",
+  "Logins or API access for the tools we need to connect",
+  "For websites: your logo, photos, text and the details we ask for",
+  "Examples of products or sites you like, for direction",
 ];
 
 export const paymentTerms = [
-  "Price confirmed in writing before we start",
-  "Paid in milestones: a part to start, the balance before launch",
+  "Scope and price confirmed in writing before we start",
+  "Paid in milestones: a part to start, the rest as milestones are delivered",
   "UPI or bank transfer, with an invoice for every payment",
-  "Domain and hosting billed at actuals, invoice shown",
+  "Third-party costs (hosting, AI usage, domains) billed at actuals, invoice shown",
 ];

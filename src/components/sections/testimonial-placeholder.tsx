@@ -10,8 +10,8 @@ export function TestimonialPlaceholder() {
         Real feedback from our first clients will appear here, with their name and permission.
       </blockquote>
       <figcaption className="mt-4 text-step--1 text-muted">
-        We don&apos;t publish made-up reviews. Ask us on WhatsApp and we&apos;ll put you in touch with past clients
-        as soon as we have them.
+        We don&apos;t publish made-up reviews. Ask us and we&apos;ll put you in touch with past clients as soon as we
+        have them.
       </figcaption>
     </figure>
   );

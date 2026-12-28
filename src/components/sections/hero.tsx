@@ -5,7 +5,7 @@ import { SplitHeadline } from "@/components/ui/split-headline";
 import { WhatsAppButton } from "@/components/ui/whatsapp-button";
 import { PreparedFor } from "@/components/ui/prepared-for";
 import { ArrowRight } from "@/components/ui/icons";
-import { DeviceMockup } from "./device-mockup";
+import { AiConsole } from "./ai-console";
 
 export function Hero() {
   const h = home.hero;
@@ -22,7 +22,7 @@ export function Hero() {
           <SplitHeadline
             text={h.headline}
             className="display mt-5 text-[clamp(2.75rem,1.5rem+4.2vw,5.25rem)]"
-            accentWords={["WhatsApp"]}
+            accentWords={["real", "work"]}
           />
           <p className="lede rise mt-6" style={{ ["--delay" as string]: "420ms" }}>
             {h.promise}
@@ -31,7 +31,7 @@ export function Hero() {
             <WhatsAppButton size="lg" magnetic>
               {h.primaryCta}
             </WhatsAppButton>
-            <Link href="/pricing" className="btn btn-secondary btn-lg" data-magnetic>
+            <Link href="/work" className="btn btn-secondary btn-lg" data-magnetic>
               <span>{h.secondaryCta}</span>
               <ArrowRight />
             </Link>
@@ -59,7 +59,7 @@ export function Hero() {
         </div>
         <div className="rise lg:col-span-5" style={{ ["--delay" as string]: "200ms" }}>
           <div data-parallax="0.06">
-            <DeviceMockup />
+            <AiConsole />
           </div>
         </div>
       </div>

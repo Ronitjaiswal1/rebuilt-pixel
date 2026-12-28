@@ -4,11 +4,12 @@ import { WhatsAppButton } from "@/components/ui/whatsapp-button";
 import { ArrowLeft } from "@/components/ui/icons";
 import { LogoMark } from "@/components/brand/logo";
 import { pageMeta } from "@/lib/metadata";
+import { withBase } from "@/lib/base-path";
 
 export const metadata = pageMeta({
   title: "Live demo: photo studio website (concept design)",
   description:
-    "Try a concept photography studio website by Rebuilt Pixel: galleries, full-screen viewer, packages and booking enquiries. Switch between phone and laptop views.",
+    "Try a concept small-business website by Rebuilt Pixel, built for a fictional photo studio: galleries, full-screen viewer, packages and booking enquiries. Switch between phone and laptop views.",
   path: "/demo/studio",
 });
 
@@ -40,7 +41,7 @@ export default function DemoStudioPage() {
         </div>
       </header>
       <main className="min-h-0 flex-1">
-        <DeviceViewer src="/demo/studio/site" title="Aangan Studio concept website" />
+        <DeviceViewer src={withBase("/demo/studio/site/")} title="Aangan Studio concept website" />
       </main>
       <div className="border-t border-line bg-bg p-3 sm:hidden">
         <WhatsAppButton intent={{ type: "demo" }} className="w-full">

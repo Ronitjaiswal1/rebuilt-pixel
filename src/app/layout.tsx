@@ -3,7 +3,7 @@ import { Instrument_Sans, Noto_Sans_Devanagari } from "next/font/google";
 import localFont from "next/font/local";
 import "./globals.css";
 import { site } from "@/content/site";
-import { siteUrl } from "@/lib/site-url";
+import { absoluteUrl, siteUrl } from "@/lib/site-url";
 import { themeScript } from "@/components/layout/theme-toggle";
 import { Analytics } from "@/components/analytics/analytics";
 
@@ -43,14 +43,22 @@ export const metadata: Metadata = {
   description: site.description,
   applicationName: site.name,
   keywords: [
-    "website design for small business India",
-    "affordable website designer India",
-    "website for photographers",
-    "fixed price website",
-    "WhatsApp website",
+    "AI development company India",
+    "AI chatbot development",
+    "RAG document assistant",
+    "workflow automation",
+    "machine learning consulting",
+    "computer vision",
+    "web and app development",
+    "cloud and DevOps services",
   ],
-  openGraph: { siteName: site.name, locale: site.locale, type: "website" },
-  twitter: { card: "summary_large_image" },
+  openGraph: {
+    siteName: site.name,
+    locale: site.locale,
+    type: "website",
+    images: [{ url: absoluteUrl("/og/home.png"), width: 1200, height: 630 }],
+  },
+  twitter: { card: "summary_large_image", images: [absoluteUrl("/og/home.png")] },
   formatDetection: { telephone: false },
 };
 

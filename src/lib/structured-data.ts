@@ -6,7 +6,7 @@ import { absoluteUrl, siteUrl } from "@/lib/site-url";
 
 const orgId = `${siteUrl}/#organization`;
 
-/** Organization + ProfessionalService (a LocalBusiness subtype). */
+/** Organization + ProfessionalService. */
 export function organizationLd() {
   const sameAs = Object.values(site.socials).filter(Boolean);
   return {
@@ -17,11 +17,13 @@ export function organizationLd() {
     legalName: site.legalName,
     url: siteUrl,
     logo: absoluteUrl("/icon.svg"),
-    image: absoluteUrl("/opengraph-image"),
+    image: absoluteUrl("/og/home.png"),
+    ...(site.founder ? { founder: { "@type": "Person", name: site.founder } } : {}),
+    knowsAbout: services.map((s) => s.name),
     description: site.description,
     slogan: site.tagline,
     areaServed: { "@type": "Country", name: "India" },
-    priceRange: "₹7,999 – ₹25,000",
+    priceRange: "₹₹",
     currenciesAccepted: "INR",
     paymentAccepted: "UPI, Bank transfer",
     ...(site.email ? { email: site.email } : {}),
@@ -52,6 +54,7 @@ export function plansLd() {
     "@type": "Service",
     name: "Website design and development",
     serviceType: "Website design and development",
+    description: "Fixed-price business website plans.",
     provider: { "@id": orgId },
     areaServed: { "@type": "Country", name: "India" },
     hasOfferCatalog: {

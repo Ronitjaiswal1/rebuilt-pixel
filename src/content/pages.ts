@@ -5,175 +5,177 @@
 
 export const home = {
   meta: {
-    title: "Website design for small businesses in India",
+    title: "Rebuilt Pixel: AI and technology services",
     description:
-      "Fixed-price websites for studios, clinics, salons, restaurants and local businesses. From ₹7,999, delivered in 7 to 25 days, with WhatsApp enquiries built in.",
+      "AI assistants and automation, websites and Android apps, data and machine learning, and cloud and DevOps. Scoped in writing, tested before launch, and the code is yours.",
   },
   hero: {
-    eyebrow: "Web design studio · India",
-    headline: "Websites that bring customers to your WhatsApp.",
+    eyebrow: "AI and technology services · India",
+    headline: "AI and software that do real work for your business.",
     promise:
-      "Fast, beautiful sites for small businesses. Three fixed prices, delivered in days, and the domain stays in your name.",
-    primaryCta: "Chat on WhatsApp",
-    secondaryCta: "See the plans",
-    note: "From ₹7,999 · 7-day delivery",
+      "We build AI assistants and automations, websites and apps, machine-learning systems and the cloud setup behind them. Scoped in writing, tested before launch, and the code is yours.",
+    primaryCta: "Start a project",
+    secondaryCta: "See our work",
+    note: "Free scoping call",
   },
   problem: {
     eyebrow: "The problem",
-    title: "Your customers search before they call.",
+    title: "Everyone is talking about AI. Few businesses get anything working.",
     intro:
-      "Most people check Google, a website and your reviews before they message anyone. If they can't find you, or your site looks broken on their phone, they message someone else.",
+      "Most teams don't need a research lab. They need one useful system that saves hours every week, built by people who will tell them honestly what AI can and can't do yet.",
     points: [
       {
-        title: "Not on Google",
-        body: "Instagram posts don't show up when someone searches \"photographer in my city\" or \"dentist near me\". A website and a Google Business Profile do.",
+        title: "Demos that never ship",
+        body: "A chatbot that looks great in a meeting and makes things up in front of customers. We test against real questions before anything goes live.",
       },
       {
-        title: "Prices hidden in DMs",
-        body: "Answering \"price?\" fifty times a week costs you hours. A clear packages page answers it before they ask, and the serious ones still message.",
+        title: "Hours lost to busywork",
+        body: "Copying data between sheets, answering the same questions, sorting documents by hand. Most of it can be automated safely.",
       },
       {
-        title: "Looks outdated on a phone",
-        body: "A slow or broken site makes a good business look careless. Most of your visitors are on a phone, on mobile data.",
+        title: "Software held together by one person",
+        body: "No tests, no deploy pipeline, nobody else knows how it runs. We build so the next developer, or your own team, can take over.",
       },
     ],
   },
   services: {
     eyebrow: "What we do",
-    title: "Everything your business needs to look right online.",
-    intro: "Start with a website. Add search, care and branding when you're ready.",
+    title: "Four things, done properly.",
+    intro: "Start with one problem. We'll build the smallest system that solves it, then grow it with you.",
   },
   plans: {
-    eyebrow: "Plans",
-    title: "Three plans. Fixed prices. No surprises.",
-    intro: "Pick the one that fits today. You can upgrade later, and you only pay the difference.",
+    eyebrow: "Website plans",
+    title: "Need a business website? Three fixed prices.",
+    intro: "For AI, data and cloud work we scope each project and quote it in writing. For websites, the price is right here.",
   },
   industries: {
     eyebrow: "Who we build for",
-    title: "Made for businesses that run on trust and word of mouth.",
+    title: "For teams with real work to automate.",
   },
   work: {
-    eyebrow: "Work",
-    title: "See what we build. Then touch it.",
+    eyebrow: "Proof of work",
+    title: "Systems our founder has already built.",
     intro:
-      "We're a new studio, so instead of borrowed logos, here's a full concept site you can open on your own phone right now.",
+      "Rebuilt Pixel is a new company, so instead of borrowed logos, here is real work from our founder's internships, competitions and products, with the numbers and their caveats.",
   },
   process: {
     eyebrow: "How it works",
-    title: "From first message to live website in four steps.",
+    title: "From first call to working system in four steps.",
   },
   faq: {
     eyebrow: "Questions",
     title: "Straight answers before you ask.",
   },
   finalCta: {
-    title: "Let's get your business online properly.",
-    body: "Tell us what you do. We'll suggest a plan and confirm the price in writing, usually the same day.",
+    title: "Tell us the problem. We'll tell you honestly if AI can help.",
+    body: "Describe what you want to automate or build. We'll reply with questions, a rough approach and whether it's worth doing.",
   },
 };
 
 export const servicesPage = {
   meta: {
-    title: "Services: websites, redesigns, SEO and more",
+    title: "Services: AI solutions, web and apps, data and ML, cloud and DevOps",
     description:
-      "Website design and development, redesigns, landing pages, local SEO and Google Business Profile, website care, branding basics and custom projects.",
+      "AI assistants, document search (RAG) and workflow automation; websites, web apps and Android apps; computer vision, forecasting and dashboards; Docker, CI/CD and cloud setup.",
   },
   eyebrow: "Services",
-  title: "Seven ways we help your business online.",
-  intro: "Most clients start with a website plan. The rest are there when you need them.",
+  title: "Four service lines. One team that builds and ships.",
+  intro: "Most projects mix two or three of these. You get one point of contact from the first call to launch.",
 };
 
 export const pricingPage = {
   meta: {
-    title: "Website pricing: ₹7,999, ₹13,999 and ₹25,000",
+    title: "Pricing: website plans and how we quote AI, data and cloud work",
     description:
-      "Three fixed-price website plans for Indian small businesses. Full feature comparison. Domain and hosting at actuals, invoice shown.",
+      "Fixed-price website plans from ₹7,999, plus how we scope and quote AI, machine-learning and cloud projects: a free scoping call, then a written fixed quote.",
   },
   eyebrow: "Pricing",
-  title: "Fixed prices you can plan around.",
-  intro: "No ranges, no \"starting from\" surprises. Pick a plan, and that's the price for the design and build.",
-  compareTitle: "Compare every feature",
+  title: "Clear prices, agreed before we start.",
+  intro:
+    "Websites come in three fixed-price plans. AI, data and cloud projects are scoped on a free call and quoted in writing, so you know the price before any work begins.",
+  compareTitle: "Compare every website feature",
   domainTitle: "About domain and hosting",
-  customTitle: "Need something bigger?",
+  customTitle: "AI, data or cloud project?",
   customBody:
-    "Online stores, booking systems, web apps and anything that doesn't fit a plan. Tell us what you need and we'll send a written quote before any work starts.",
+    "Assistants, automations, ML models, web apps and cloud setups are priced per project. Book a free scoping call and we'll send a written quote with scope, timeline and running costs.",
 };
 
 export const workPage = {
   meta: {
-    title: "Work: concept designs you can try",
-    description: "Concept websites designed and built by Rebuilt Pixel. Open them on your phone and try them.",
+    title: "Work: AI, machine learning, web and cloud projects",
+    description:
+      "Real systems built by Rebuilt Pixel's founder: return-fraud image forensics, multilingual entity resolution, traffic computer vision, document translation, a production university website and an Android app.",
   },
   eyebrow: "Work",
-  title: "Concept designs, built for real.",
+  title: "Real systems, real numbers, honest caveats.",
   intro:
-    "Rebuilt Pixel is a new studio. Rather than show other people's logos, we design and build full concept sites so you can judge our work for yourself. Real client projects will appear here as they launch.",
+    "Rebuilt Pixel is a new company. These projects come from our founder's internships, competitions and own products. They are not paying-client projects, and each one says exactly how its numbers were measured. Client work will appear here as it launches, with permission.",
 };
 
 export const industriesPage = {
   meta: {
-    title: "Websites for studios, clinics, salons, restaurants and more",
+    title: "Industries: retail, healthcare, education, logistics and more",
     description:
-      "Websites tailored for photo and video studios, clinics and dentists, salons and spas, restaurants and cafés, coaches, local shops and startups in India.",
+      "AI, software and data work for e-commerce and retail, clinics and healthcare, education, logistics and mobility, finance, local businesses and startups.",
   },
   eyebrow: "Industries",
-  title: "Built around how your customers decide.",
-  intro: "Every business gets enquiries differently. We design around yours.",
+  title: "Built around how your business actually runs.",
+  intro: "Every industry has its own busywork, data and rules. We design around yours.",
 };
 
 export const processPage = {
   meta: {
-    title: "How we work: from WhatsApp chat to live website",
+    title: "How we work: from scoping call to working system",
     description:
-      "Four steps from first message to launch. What we need from you, how payments work and what happens after your site goes live.",
+      "Four steps from first call to launch: scoping, a written proposal, building with weekly demos, then launch and handover. What we need from you and how payments work.",
   },
   eyebrow: "Process",
   title: "Clear steps. No guesswork.",
-  intro: "You'll always know what's happening, what we need from you, and when your site goes live.",
+  intro: "You'll always know what's being built, what we need from you, what it costs and when it goes live.",
 };
 
 export const aboutPage = {
   meta: {
     title: "About Rebuilt Pixel",
     description:
-      "A web design studio for small and growing businesses in India. Fixed prices, fast delivery and websites you own.",
+      "An AI and technology services company. We build AI, software, data and cloud systems that are tested, explained and owned by our clients.",
   },
   eyebrow: "About",
-  title: "A small studio for small businesses that deserve better websites.",
+  title: "A small, technical team for businesses that want AI to actually work.",
   intro:
-    "Rebuilt Pixel designs and builds websites for owners who want something that looks as good as their work, without agency prices or agency timelines.",
+    "Rebuilt Pixel builds AI assistants, automations, software, machine-learning systems and cloud setups for businesses that want results they can measure, without agency prices or agency timelines.",
   beliefs: [
     {
-      title: "Prices should be published",
-      body: "You shouldn't have to book a call to learn what a website costs. Ours are on the page, and they don't change after you say yes.",
+      title: "Measure before you trust",
+      body: "Every AI or ML system we build ships with a test set and a written report on how well it works, including where it fails.",
     },
     {
       title: "You should own what you pay for",
-      body: "Your domain is registered in your name and your hosting is on your account. You get every login at handover.",
+      body: "Code in your repository, cloud accounts in your name, every login at handover. You are never locked in to us.",
     },
     {
-      title: "Small businesses run on WhatsApp",
-      body: "So do we. You can brief us, review designs and request changes in the same chat you already use every day.",
+      title: "Boring technology, well tested",
+      body: "We pick well-supported tools, write automated tests and set up deploy pipelines, so your system keeps running after we hand it over.",
     },
     {
-      title: "A fast site is a kind site",
-      body: "Most of your customers are on a mid-range phone and mobile data. We design for that first, and it shows in how quickly your site opens.",
+      title: "Plain words, not hype",
+      body: "If a spreadsheet formula solves it better than AI, we'll say so. If a number has a caveat, the caveat stays with the number.",
     },
   ],
   honesty:
-    "We're new, so you won't find made-up review counts or borrowed client logos here. When real clients share their feedback, it will appear on this site with their permission.",
+    "We're new, so you won't find made-up review counts or borrowed client logos here. The projects on our Work page are our founder's own, and say so. When clients share their feedback, it will appear here with their permission.",
 };
 
 export const contactPage = {
   meta: {
-    title: "Contact: chat on WhatsApp or send an enquiry",
-    description: "Message Rebuilt Pixel on WhatsApp for the fastest reply, or send an enquiry form.",
+    title: "Contact: start a project",
+    description: "Tell Rebuilt Pixel what you want to build or automate. We reply within one working day.",
   },
   eyebrow: "Contact",
-  title: "The fastest way to reach us is WhatsApp.",
-  intro: "Tell us about your business and what you need. We'll suggest a plan and confirm the price in writing.",
-  formTitle: "Prefer a form?",
-  formIntro: "Leave your details and we'll reply on WhatsApp or email.",
+  title: "Tell us what you want to build.",
+  intro: "A rough idea is enough. We'll ask the right questions, suggest an approach and tell you honestly whether it's worth doing.",
+  formTitle: "Describe your project",
+  formIntro: "Fill this in and we'll open a message to us with your details, ready to send.",
 };
 
 export const notFoundCopy = {

@@ -91,7 +91,7 @@ export const plans: Plan[] = [
       "Fully custom design with advanced animation",
       "Admin panel to update the site yourself",
       "Online booking or appointment calendar with advance payment (UPI and cards)",
-      "Private client area or login where needed, for example a photographer's proofing gallery",
+      "Private client area or login where needed, for example a customer portal",
       "Blog",
       "Advanced SEO",
       "Third-party integrations",
@@ -216,3 +216,22 @@ export const domainHostingExplainer = [
     a: "No. You pay what the provider charges. We show you the invoice.",
   },
 ];
+
+/** How AI, data and cloud work is priced (no fixed prices: scope varies too much). */
+export const engagements = [
+  {
+    name: "Scoping call",
+    price: "Free",
+    body: "30 to 45 minutes on the problem, your data and your tools. You leave with an honest view of what's worth building.",
+  },
+  {
+    name: "Fixed-scope project",
+    price: "Quoted in writing",
+    body: "One clear deliverable, such as an assistant, an automation, a model or a cloud setup, at a fixed price agreed before work starts.",
+  },
+  {
+    name: "Monthly care",
+    price: "Monthly, quoted",
+    body: "Monitoring, updates, model and prompt tuning, and small changes, for systems we built or ones you already run.",
+  },
+] as const;

@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import Script from "next/script";
 import { Analytics as VercelAnalytics } from "@vercel/analytics/next";
 import { useEffect, useState } from "react";
@@ -72,9 +73,9 @@ export function Analytics() {
         >
           <p>
             We use cookies for analytics to see which pages help visitors. No cookies are set unless you accept.{" "}
-            <a href="/privacy" className="underline">
+            <Link href="/privacy" className="underline">
               Privacy policy
-            </a>
+            </Link>
           </p>
           <div className="mt-4 flex gap-3">
             <button type="button" className="btn btn-primary btn-sm" onClick={() => choose("granted")}>

@@ -1,52 +1,52 @@
 /**
- * Pitch mode slides, in order: the problem, what we build, a demo,
- * the three plans, how we work, then WhatsApp.
+ * Pitch mode slides, in order: the problem, what we build, proof of work,
+ * pricing, how we work, then the next step.
  * `{client}` in any string is replaced with the prospect's name when set.
  */
 export const pitch = {
   cover: {
     kicker: "Rebuilt Pixel",
-    title: "A website that works as hard as you do.",
+    title: "AI and software that do real work for your business.",
     preparedFor: "Prepared for",
-    placeholder: "Business name",
+    placeholder: "Company name",
   },
   problem: {
     kicker: "The problem",
-    title: "Your next customer is searching right now.",
+    title: "AI is everywhere. Working AI is rare.",
     points: [
-      { big: "Google", small: "is where people check you before they call. Instagram posts don't show up there." },
-      { big: "Phone", small: "is how they'll see your site. If it's slow or broken, they leave." },
-      { big: "\"Price?\"", small: "is the question you answer all day. A clear page answers it for you." },
+      { big: "Demos", small: "look great in meetings, then make things up in front of customers." },
+      { big: "Hours", small: "go every week to copying data, sorting documents and answering the same questions." },
+      { big: "One person", small: "holds the software together, with no tests and no deploy pipeline." },
     ],
   },
   build: {
     kicker: "What we build",
-    title: "A fast website that turns visitors into WhatsApp chats.",
+    title: "Four service lines, one team that ships.",
     points: [
-      "Looks right on every phone",
-      "Your services, prices and photos in one place",
-      "WhatsApp button and enquiry form on every page",
-      "Set up for Google and Google Maps",
-      "Domain in your name. You own it.",
+      "AI assistants and automations, grounded in your data",
+      "Websites, web apps and Android apps",
+      "Computer vision, forecasting and dashboards",
+      "Docker, CI/CD and cloud deploys",
+      "Tested before launch. The code is yours.",
     ],
   },
   demo: {
-    kicker: "See it working",
-    title: "A concept site for a photo studio. Try it on your phone.",
-    body: "Galleries, packages, booking enquiries and WhatsApp, exactly as we'd build them for you.",
-    cta: "Open the live demo",
+    kicker: "Proof of work",
+    title: "Systems our founder has already built.",
+    body: "Image forensics, multilingual record matching, traffic computer vision and more, each with its numbers and how they were measured.",
+    cta: "See all the work",
   },
   plans: {
-    kicker: "Plans",
-    title: "Three fixed prices.",
+    kicker: "Pricing",
+    title: "Websites at fixed prices. Everything else quoted in writing.",
   },
   process: {
     kicker: "How we work",
-    title: "Live in days, not months.",
+    title: "Working demos every week.",
   },
   close: {
     kicker: "Next step",
-    title: "Let's start with a WhatsApp message.",
-    body: "Pick a plan, send your content, and your website goes live in 7, 12 or 25 days.",
+    title: "Let's start with a free scoping call.",
+    body: "Tell us the problem. We'll come back with an approach, a timeline and a written price.",
   },
 } as const;

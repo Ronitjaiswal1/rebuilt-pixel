@@ -1,20 +1,19 @@
 import type { NextConfig } from "next";
 
-const securityHeaders = [
-  { key: "X-Content-Type-Options", value: "nosniff" },
-  { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
-  { key: "X-Frame-Options", value: "SAMEORIGIN" },
-  {
-    key: "Permissions-Policy",
-    value: "camera=(), microphone=(), geolocation=(), interest-cohort=()",
-  },
-];
+/**
+ * Static export for GitHub Pages. The site is served from
+ * https://<user>.github.io/rebuilt-pixel/, so every route and asset lives under
+ * BASE_PATH. Set NEXT_PUBLIC_BASE_PATH="" when hosting at a domain root.
+ */
+const basePath = process.env.NEXT_PUBLIC_BASE_PATH ?? "/rebuilt-pixel";
 
 const nextConfig: NextConfig = {
-  cacheComponents: true,
-  partialPrefetching: true,
+  output: "export",
+  basePath: basePath || undefined,
+  trailingSlash: true,
   reactStrictMode: true,
   poweredByHeader: false,
+  env: { NEXT_PUBLIC_BASE_PATH: basePath },
   turbopack: {
     rules: {
       "*.css": {
@@ -24,29 +23,8 @@ const nextConfig: NextConfig = {
     },
   },
   images: {
-    formats: ["image/avif", "image/webp"],
-    // Fewer widths = fewer variants to cache offline for Pitch mode and the demo.
-    deviceSizes: [640, 828, 1080, 1280, 1920],
-    imageSizes: [96, 256, 384],
-    qualities: [70, 75],
-    minimumCacheTTL: 2678400,
-  },
-  async headers() {
-    return [
-      { source: "/:path*", headers: securityHeaders },
-      {
-        source: "/sw.js",
-        headers: [
-          { key: "Cache-Control", value: "no-cache, no-store, must-revalidate" },
-          { key: "Service-Worker-Allowed", value: "/" },
-          { key: "Content-Type", value: "application/javascript; charset=utf-8" },
-        ],
-      },
-      {
-        source: "/fonts/:file*",
-        headers: [{ key: "Cache-Control", value: "public, max-age=31536000, immutable" }],
-      },
-    ];
+    // GitHub Pages has no image optimiser; images are served as built.
+    unoptimized: true,
   },
 };
 

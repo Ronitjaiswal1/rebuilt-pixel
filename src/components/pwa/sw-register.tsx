@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect } from "react";
+import { basePath } from "@/lib/base-path";
 
 /**
  * Registers the service worker (production only). Pages that must work offline
@@ -14,7 +15,7 @@ export function ServiceWorkerRegister({ warm = false }: { warm?: boolean }) {
 
     let cancelled = false;
     navigator.serviceWorker
-      .register("/sw.js", { scope: "/" })
+      .register(`${basePath}/sw.js`, { scope: `${basePath}/` })
       .then(() => navigator.serviceWorker.ready)
       .then((reg) => {
         if (cancelled || !warm) return;

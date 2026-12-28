@@ -5,6 +5,7 @@ import { useEffect, useState } from "react";
 import { useClientName } from "@/hooks/use-client-name";
 import { messageForPath, waHref } from "@/lib/whatsapp";
 import { WhatsAppGlyph } from "@/components/ui/icons";
+import { site } from "@/content/site";
 
 /**
  * Floating WhatsApp button. Appears after the hero, hides over the footer and
@@ -41,6 +42,9 @@ export function FloatingWhatsApp() {
   }, [pathname]);
 
   const show = pastHero && !overHidden;
+
+  // Only shown once a WhatsApp number is set in content/site.ts.
+  if (!site.whatsappNumber) return null;
 
   return (
     <a

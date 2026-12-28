@@ -1,4 +1,5 @@
 import { aboutPage } from "@/content/pages";
+import Link from "next/link";
 import { site } from "@/content/site";
 import { pageMeta } from "@/lib/metadata";
 import { PageHero } from "@/components/sections/page-hero";
@@ -34,18 +35,31 @@ export default function AboutPage() {
           <div className="lg:col-span-5" data-reveal>
             <p className="eyebrow">Who you&apos;ll work with</p>
             <h2 id="who-title" className="display mt-4 text-step-5">
-              {site.founder ? `Hi, I'm ${site.founder}.` : "One team, start to finish."}
+              {site.founder ? `Founded by ${site.founder}.` : "One team, start to finish."}
             </h2>
           </div>
           <div className="space-y-5 lg:col-span-7" data-reveal>
-            {/* TODO: replace with the founder's own story and photo (docs/TODO.md). */}
+            {/* TODO: add the founder's photo and a short personal story (docs/TODO.md). */}
             <p className="measure text-step-1">
-              The person you chat with on WhatsApp is the person designing and building your site. No account
-              managers, no hand-offs, no waiting for someone to pass on your message.
+              The person you talk to is the person who designs and builds your system. No account managers, no
+              hand-offs, no waiting for someone to pass on your message.
+            </p>
+            <p className="measure">
+              Our founder has built applied AI and software across research and production: computer vision for
+              traffic analysis during a research internship at IIT Bombay, a multilingual entity-resolution
+              pipeline for the Amazon ML Challenge 2026 with a team of four, image forensics for e-commerce returns,
+              English-to-Hindi document translation, the production website of the Training &amp; Placement Cell at
+              the University of Delhi&apos;s Faculty of Technology (with a team), and a privacy-first Android app.
             </p>
             <p className="measure text-muted">{aboutPage.honesty}</p>
-            <div className="rounded-md border border-dashed border-line-strong p-5 text-step--1 text-muted">
-              Placeholder: founder photo and short story go here.
+            <div className="flex flex-wrap gap-3">
+              <Link href="/work" className="btn btn-primary btn-sm">
+                <span>See the work</span>
+              </Link>
+              <a href={site.github} target="_blank" rel="noopener noreferrer" className="btn btn-secondary btn-sm">
+                <span>GitHub</span>
+                <span className="sr-only"> (opens in a new tab)</span>
+              </a>
             </div>
           </div>
         </div>

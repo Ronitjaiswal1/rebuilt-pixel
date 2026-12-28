@@ -1,80 +1,70 @@
 # Rebuilt Pixel
 
-**A fast, WhatsApp-first marketing site for a fixed-price web design studio serving small businesses in India.**
+**Marketing site for Rebuilt Pixel, an AI and technology services company: AI solutions, web and app development, data and machine learning, and cloud and DevOps.**
+
+**Live:** https://ronitjaiswal1.github.io/rebuilt-pixel/
 
 ![Next.js](https://img.shields.io/badge/Next.js-16-000000?logo=nextdotjs&logoColor=white)
 ![React](https://img.shields.io/badge/React-19-61DAFB?logo=react&logoColor=black)
 ![TypeScript](https://img.shields.io/badge/TypeScript-5-3178C6?logo=typescript&logoColor=white)
 ![Tailwind CSS](https://img.shields.io/badge/Tailwind%20CSS-4-06B6D4?logo=tailwindcss&logoColor=white)
-![Lighthouse accessibility](https://img.shields.io/badge/Lighthouse%20accessibility-100-brightgreen)
-![E2E checks](https://img.shields.io/badge/e2e%20checks-37%2F37-brightgreen)
+![Hosting](https://img.shields.io/badge/hosting-GitHub%20Pages-222222?logo=github)
 ![License](https://img.shields.io/badge/license-MIT-blue)
 
-<p align="center">
-  <img src="docs/images/demo.gif" width="880" alt="Scrolling the home page, then stepping through Pitch mode prepared for a sample client">
-</p>
-
-The site sells three fixed-price website plans to salons, clinics, cafés, studios and local shops. It
-is built around how these customers actually buy: they search on their phone, compare prices, and
-message on WhatsApp. Every page is prerendered, every price comes from one content file, and a
-dedicated **Pitch mode** turns the site into a personalised slide deck for live sales meetings that
-also works offline.
-
-| Home (desktop) | Pricing | Home (mobile) |
+| Home (desktop) | Work | Home (mobile) |
 |---|---|---|
-| <img src="docs/images/home.png" width="380" alt="Home page hero"> | <img src="docs/images/pricing-cards.png" width="380" alt="Three fixed-price plans"> | <img src="docs/images/home-mobile.png" width="150" alt="Home page on a phone"> |
+| <img src="docs/images/home.png" width="380" alt="Home page hero with an AI assistant illustration"> | <img src="docs/images/work.png" width="380" alt="Work page with case studies"> | <img src="docs/images/home-mobile.png" width="150" alt="Home page on a phone"> |
 
-| Pitch mode | Concept demo |
-|---|---|
-| <img src="docs/images/pitch.png" width="420" alt="Pitch mode title slide prepared for a client"> | <img src="docs/images/demo-studio.png" width="420" alt="Concept site for a photo studio inside a device frame"> |
-
-*All images are captured from the production build running locally (`next start`) with Playwright.*
+The site sells four service lines and backs them with real proof of work: projects built by the
+founder (image forensics, multilingual entity resolution, traffic computer vision, document
+translation, a production university website and an Android app). Each case study keeps the
+qualifier its numbers were measured under, and none is presented as client work.
 
 ---
 
 ## Features
 
-- **WhatsApp-first enquiries:** every call to action opens WhatsApp with a pre-filled message that names the plan or page the visitor came from. A short enquiry form is the fallback.
-- **Fixed-price plans from one source of truth:** prices live in `src/content/plans.ts` and flow into the cards, comparison table, Pitch mode, the downloadable PDF, WhatsApp messages and Google structured data.
-- **Pitch mode (`/pitch?client=Name`):** a keyboard- and swipe-driven slide deck personalised with the client's name, with QR codes and a generated PDF of the plans. A service worker caches it so it works without a connection.
-- **Touchable concept demo (`/demo/studio`):** a complete example site for a fictional photo studio, shown in a phone or laptop frame with a filterable gallery and lightbox.
-- **Industry landing pages:** for example `/for/photographers`, with tailored copy and Open Graph images.
-- **Production-grade enquiry API:** server-side validation, a honeypot, per-IP rate limiting, and delivery by email (Resend) and/or a JSON webhook (for example a Google Sheet).
-- **SEO and sharing:** sitemap, robots, canonical URLs, generated Open Graph and Twitter images, and JSON-LD for the business, services and FAQ.
-- **Privacy-respecting analytics:** cookieless options (Vercel Analytics, Plausible) by default. Google Analytics and Meta Pixel load only after consent.
+- **Four service lines from one content file:** AI solutions, web and app development, data and ML, cloud and DevOps (`src/content/services.ts`), each with deliverables, pricing basis and links to related work.
+- **Honest case studies:** `src/content/case-studies.ts` holds results *with* their caveats (synthetic benchmark, held-out data, team project), rendered on Home, Work and in Pitch mode.
+- **Pricing that fits both kinds of work:** three fixed-price website plans, plus a scoping-call → fixed-quote → monthly-care model for AI, data and cloud work.
+- **Contact that works with or without details:** one switch in `src/content/site.ts`. With a WhatsApp number, every call to action opens WhatsApp with a prefilled message; with only an email, it opens the visitor's email app; with neither, it goes to the contact page.
+- **Serverless enquiry form:** validates in the browser and composes a message for WhatsApp or email, so the site can be fully static. Nothing is sent until the visitor presses send.
+- **Pitch mode (`/pitch/?client=Name`):** a keyboard- and swipe-driven slide deck personalised with the prospect's name, with QR codes and a generated PDF of the website plans. A service worker caches it for offline meetings.
+- **Website concept demo (`/demo/studio/`):** a complete small-business site in a phone or laptop frame.
+- **SEO and sharing:** sitemap, canonical URLs, a social card, and JSON-LD for the organisation, services, website plans and FAQ.
 - **Accessible by design:** WCAG AA colour contrast checked in code, 44 px touch targets, keyboard support and reduced-motion handling.
 
 ## Tech stack
 
 | Area | Choice |
 |---|---|
-| Framework | Next.js 16 (App Router, static prerendering, route handlers) |
+| Framework | Next.js 16 (App Router, static export) |
 | UI | React 19, TypeScript, Tailwind CSS 4, design tokens in `src/styles/tokens/` |
 | Motion | GSAP, Lenis smooth scrolling (disabled under reduced motion) |
 | Documents | pdf-lib (plan PDF), qrcode (QR codes) |
-| Email and leads | Resend API, optional webhook |
-| Quality | ESLint, TypeScript, custom contrast checker, Playwright end-to-end checks, Lighthouse, axe-core |
-| CI and hosting | GitHub Actions, Vercel |
+| Quality | ESLint, TypeScript, custom contrast checker, Playwright QA scripts, Lighthouse, axe-core |
+| CI and hosting | GitHub Actions → GitHub Pages |
 
 ## How it works
 
-1. **Content is data.** All copy, plans, services, industries, FAQs and Pitch slides live in `src/content/`. Components only render it, so editing a price or headline never touches layout code.
-2. **Static first.** Marketing pages are prerendered at build time. The only dynamic route is `POST /api/enquiry`.
-3. **Enquiry pipeline.** The API validates input against a shared schema (`src/lib/enquiry-schema.ts`), returns `422` with field errors on bad input, silently accepts and drops honeypot submissions, and allows 5 requests per IP every 10 minutes before returning `429`. A lead is then sent by Resend, by webhook, or both. In production the API returns `503` if no delivery method is configured, so leads are never lost silently.
-4. **Offline Pitch mode.** `public/sw.js` pre-caches Pitch mode and the concept demo, including images, so a sales meeting does not depend on venue Wi-Fi. Uncached pages show an offline fallback.
-5. **Personalisation.** The `client` query parameter is sanitised (`src/lib/client-name.ts`) and appears on every slide, in the pricing page, and in the filename of the generated PDF.
+1. **Content is data.** All copy, services, case studies, plans, industries, FAQs and Pitch slides live in `src/content/`. Components only render it.
+2. **Fully static.** `next.config.ts` sets `output: "export"` with `basePath: "/rebuilt-pixel"`; every page is prerendered to `out/`. `src/lib/base-path.ts` adds the sub-path wherever Next.js doesn't (plain links, iframes, the service worker, the manifest and PDF font fetches).
+3. **Contact channel.** `src/lib/contact.ts` picks WhatsApp, email or the contact page from `site.ts`. `WhatsAppButton` (alias `ContactButton`), the enquiry form, QR codes and the PDF all follow it.
+4. **Offline Pitch mode.** `public/sw.js` works out its base path from its own scope and pre-caches Pitch mode, the work page and the demo.
+5. **Deploy.** `.github/workflows/deploy-pages.yml` runs lint, type-check and the contrast check, builds the static export and publishes `out/` to GitHub Pages on every push to `main`.
 
 ## Project structure
 
 ```
 src/
-  app/            routes: (site) for the marketing site, (bare) for /pitch and /demo, api/enquiry
+  app/            routes: (site) for the marketing site, (bare) for /pitch and /demo
   components/     layout, sections, ui, forms, pitch, demo, motion
-  content/        all copy, prices and plans (edit these, not the components)
-  lib/            WhatsApp links, formatting, metadata, structured data, PDF, QR, validation
+  content/        all copy, services, case studies and prices (edit these, not the components)
+  lib/            contact channel, base path, metadata, structured data, PDF, QR, validation
   styles/tokens/  colour, type, space and motion tokens
-public/sw.js      service worker (offline Pitch mode and demo)
-scripts/          contrast check, Playwright QA, screenshots, Lighthouse, icon generation
+public/sw.js      service worker (offline Pitch mode)
+public/og/        social card
+scripts/          contrast check, Playwright QA, screenshots, Lighthouse, icon and social-card sources
 docs/             research, design system, decisions, launch guide, to-do list
 ```
 
@@ -86,69 +76,42 @@ Requires Node.js 20.9 or newer (tested with Node.js 22).
 git clone https://github.com/Ronitjaiswal1/rebuilt-pixel.git
 cd rebuilt-pixel
 npm install
-cp .env.example .env.local     # optional for local development
-npm run dev                    # http://localhost:3000
+npm run dev                    # http://localhost:3000/rebuilt-pixel
 ```
 
-Production build:
+Static build (output in `out/`):
 
 ```bash
 npm run build
-npm start
 ```
 
-The enquiry form works locally without any keys: leads are printed in the terminal. In production it
-needs `RESEND_API_KEY` and/or `LEAD_WEBHOOK_URL`; see [`.env.example`](.env.example) and [docs/LAUNCH.md](docs/LAUNCH.md).
+To host at a domain root instead (for example a custom domain), build with `NEXT_PUBLIC_BASE_PATH=` (empty)
+and `NEXT_PUBLIC_SITE_URL=https://your-domain`.
 
 ## Usage
 
-- **Change prices or copy:** edit the files in `src/content/`. For example, set `price: 13999` in `plans.ts`; the site formats it as ₹13,999 everywhere.
-- **Set contact details:** fill in the WhatsApp number, email and city in `src/content/site.ts`. Until then the related UI is hidden instead of showing placeholder data.
-- **Run a sales meeting:** open `/pitch?client=Kesar Cafe`. Use the arrow keys, Space, Home and End to move, and F for full screen.
-- **Show the concept demo:** open `/demo/studio` and switch between phone and laptop frames.
-- **See the design system:** open `/styleguide` (hidden from search engines).
+- **Set contact details:** fill in `whatsappNumber` and/or `email` in `src/content/site.ts`. The buttons, form, QR codes and PDF switch over automatically.
+- **Change services, prices or copy:** edit the files in `src/content/`.
+- **Add a case study:** add an entry to `src/content/case-studies.ts`, including its caveat.
+- **Run a sales meeting:** open `/pitch/?client=Kesar Foods`. Arrow keys, Space, Home and End move; F toggles full screen.
+- **See the design system:** open `/styleguide/` (hidden from search engines).
 
-## Testing and quality checks
+## Quality checks
 
 ```bash
 npm run check            # ESLint + TypeScript + WCAG colour-contrast check
-npm run build && LEAD_WEBHOOK_URL=http://localhost:3999/hook npm start -- -p 3100
-npm run qa:e2e           # 37 Playwright functional checks (runs a mock webhook on :3999)
-npm run qa:screens       # every page at 390/768/1440 px, light and dark, with overflow detection
-npm run qa:lighthouse    # Lighthouse, mobile and desktop
+npm run build            # static export
 ```
 
-`npm run check` and `npm run build` also run in GitHub Actions on every push.
-
-## Results
-
-Measured on 2026-11-16 against the production build on a local machine.
-
-**End-to-end checks:** 37 of 37 pass, covering touch-target size, reduced motion, Pitch navigation by keyboard and swipe, PDF download, lightbox and gallery filters, form validation, lead delivery to a webhook, honeypot, rate limiting, offline Pitch mode, and a crawl confirming every internal link and asset resolves.
-
-**Lighthouse (median of 3 mobile runs, single desktop run):**
-
-| Page | Mobile performance | Desktop performance | Accessibility | Best practices | SEO |
-|---|---:|---:|---:|---:|---:|
-| `/` | 92 | 100 | 100 | 100 | 100 |
-| `/pricing` | 96 | 100 | 100 | 100 | 100 |
-| `/services` | 96 | 100 | 100 | 100 | 100 |
-| `/contact` | 95 | 100 | 100 | 100 | 100 |
-| `/for/photographers` | 97 | 100 | 100 | 100 | 100 |
-| `/pitch` | 97 | 100 | 100 | 100 | 66* |
-| `/demo/studio/site` | 86 | 99 | 100 | 100 | 69* |
-
-\* Pitch mode and the concept demo are deliberately excluded from search engines (`noindex`), which Lighthouse scores as an SEO issue.
-
-Cumulative Layout Shift is 0 on every page. All colour pairs in the design system pass WCAG AA ([docs/CONTRAST.md](docs/CONTRAST.md)).
+Both run in GitHub Actions on every push. The Playwright and Lighthouse scripts in `scripts/` predate the
+move to a static, AI-services site and need updating before their numbers are quoted again.
 
 ## Future work
 
-- Fill in real contact details, domain and social links before launch (tracked in [docs/TODO.md](docs/TODO.md)).
-- Replace the concept demo with case studies from real client projects.
-- Serve smaller responsive images on the concept demo to lift its mobile score.
-- Move the in-memory rate limiter to a shared store (for example Upstash Redis) for multi-instance hosting.
-- Add a Hindi version of the key pages.
+- Add a WhatsApp number or email, a LinkedIn link and a founder photo (tracked in [docs/TODO.md](docs/TODO.md)).
+- Replace founder projects with client case studies as they launch, with permission.
+- Point a custom domain at GitHub Pages.
+- Update the Playwright QA suite for the static enquiry flow and re-run Lighthouse.
 
 ## Author
 

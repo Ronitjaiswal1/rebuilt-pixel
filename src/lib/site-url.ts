@@ -1,18 +1,11 @@
 /**
- * Absolute site URL for canonical links, sitemap, OG images and JSON-LD.
- * Set NEXT_PUBLIC_SITE_URL in production. On Vercel previews we fall back to
- * the deployment URL so OG images still resolve.
+ * Absolute site URL (including the GitHub Pages sub-path) for canonical links,
+ * the sitemap, QR codes and JSON-LD. Override with NEXT_PUBLIC_SITE_URL, for
+ * example when moving to a custom domain.
  */
-function resolveSiteUrl(): string {
-  const explicit = process.env.NEXT_PUBLIC_SITE_URL;
-  if (explicit) return explicit.replace(/\/$/, "");
-  const vercelProd = process.env.VERCEL_PROJECT_PRODUCTION_URL;
-  if (vercelProd) return `https://${vercelProd}`;
-  const vercel = process.env.VERCEL_URL;
-  if (vercel) return `https://${vercel}`;
-  return "http://localhost:3000";
-}
+const DEFAULT_SITE_URL = "https://ronitjaiswal1.github.io/rebuilt-pixel";
 
-export const siteUrl = resolveSiteUrl();
+export const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL || DEFAULT_SITE_URL).replace(/\/$/, "");
 
-export const absoluteUrl = (path = "/"): string => new URL(path, `${siteUrl}/`).toString();
+/** absoluteUrl("/pricing/") → https://…/rebuilt-pixel/pricing/ (keeps the sub-path). */
+export const absoluteUrl = (path = "/"): string => `${siteUrl}/${path.replace(/^\//, "")}`;

@@ -23,9 +23,9 @@ export default function ProcessPage() {
       <section aria-labelledby="timeline-title" className="section bg-sunken">
         <div className="container-x">
           <SectionHeader
-            eyebrow="Timeline"
-            title="How long it takes, by plan."
-            intro="Counted in days from when we have your content."
+            eyebrow="Website timelines"
+            title="How long a website takes, by plan."
+            intro="Counted in days from when we have your content. AI, data and cloud projects get a timeline in their written proposal; most focused builds take two to six weeks."
             id="timeline-title"
           />
           <ol className="mt-12 space-y-6" data-reveal-stagger>
@@ -71,9 +71,9 @@ export default function ProcessPage() {
             </ul>
             <h2 className="display mt-14 text-step-4">After launch</h2>
             <p className="mt-6 measure text-muted">
-              Your support period starts on launch day: 1, 3 or 6 months depending on your plan. During it, we fix
-              anything that breaks and make small edits you send on WhatsApp. After that, you can take a monthly care
-              plan or ask for changes when you need them.
+              Your support period starts on launch day; its length is set in your proposal (1, 3 or 6 months for
+              website plans). During it, we fix anything that breaks and make small changes. After that, you can take
+              a monthly care plan for monitoring, updates and tuning, or ask for changes when you need them.
             </p>
           </div>
         </div>

@@ -5,6 +5,8 @@ import { footerNav, site } from "@/content/site";
 import { domainHostingShort, plans } from "@/content/plans";
 import { formatINR } from "@/lib/format";
 
+const socialLabels: Record<string, string> = { github: "GitHub", linkedin: "LinkedIn" };
+
 export function Footer() {
   const socials = Object.entries(site.socials).filter(([, url]) => Boolean(url));
   return (
@@ -16,7 +18,7 @@ export function Footer() {
             <p className="display mt-8 max-w-[16ch] text-step-5">{site.tagline}</p>
           </div>
           <div className="lg:col-span-6 lg:pt-2">
-            <p className="text-step-1 text-muted">Three plans, priced upfront:</p>
+            <p className="text-step-1 text-muted">Website plans, priced upfront:</p>
             <ul className="mt-4 grid gap-2 sm:grid-cols-3">
               {plans.map((p) => (
                 <li key={p.id}>
@@ -32,7 +34,7 @@ export function Footer() {
             </ul>
             <p className="mt-3 text-step--1 text-muted">{domainHostingShort}.</p>
             <div className="mt-8 flex flex-wrap items-center gap-4">
-              <WhatsAppButton size="lg">Chat on WhatsApp</WhatsAppButton>
+              <WhatsAppButton size="lg" />
               <span className="text-step--1 text-muted">{site.responseTimeShort}</span>
             </div>
           </div>
@@ -74,14 +76,14 @@ export function Footer() {
                     href={url}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="link-underline inline-flex min-h-11 items-center capitalize"
+                    className="link-underline inline-flex min-h-11 items-center"
                   >
-                    {name}
+                    {socialLabels[name] ?? name}
                   </a>
                 </li>
               ))}
               <li className="pt-2 text-step--1 text-muted">
-                {site.city ? `${site.city}, ${site.country}` : `Serving businesses across ${site.country}`}
+                {site.city ? `${site.city}, ${site.country}` : `Working with teams across ${site.country}`}
               </li>
             </ul>
           </div>

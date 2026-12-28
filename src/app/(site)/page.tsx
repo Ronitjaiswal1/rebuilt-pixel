@@ -68,8 +68,24 @@ export default function HomePage() {
         </div>
       </section>
 
+      {/* Work */}
+      <section aria-labelledby="work-title" className="section">
+        <div className="container-x">
+          <SectionHeader
+            eyebrow={home.work.eyebrow}
+            title={home.work.title}
+            intro={home.work.intro}
+            id="work-title"
+            align="split"
+          />
+          <div className="mt-14">
+            <WorkShowcase limit={4} />
+          </div>
+        </div>
+      </section>
+
       {/* Plans */}
-      <section aria-labelledby="plans-title" className="section" id="plans">
+      <section aria-labelledby="plans-title" className="section bg-sunken" id="plans">
         <div className="container-x">
           <ClientIntro />
           <SectionHeader
@@ -92,27 +108,11 @@ export default function HomePage() {
       </section>
 
       {/* Industries */}
-      <section aria-labelledby="industries-title" className="section bg-sunken">
+      <section aria-labelledby="industries-title" className="section">
         <div className="container-x">
           <SectionHeader eyebrow={home.industries.eyebrow} title={home.industries.title} id="industries-title" />
           <div className="mt-14">
             <IndustryGrid />
-          </div>
-        </div>
-      </section>
-
-      {/* Work */}
-      <section aria-labelledby="work-title" className="section">
-        <div className="container-x">
-          <SectionHeader
-            eyebrow={home.work.eyebrow}
-            title={home.work.title}
-            intro={home.work.intro}
-            id="work-title"
-            align="split"
-          />
-          <div className="mt-14">
-            <WorkShowcase />
           </div>
         </div>
       </section>
@@ -125,7 +125,7 @@ export default function HomePage() {
             <ProcessSteps />
           </div>
           <Link href="/process" className="link-arrow mt-6 text-step--1">
-            The full process: timeline, what we need, payments <ArrowRight size={16} />
+            The full process: what we need, payments, support <ArrowRight size={16} />
           </Link>
         </div>
       </section>

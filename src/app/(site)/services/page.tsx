@@ -16,13 +16,11 @@ export default function ServicesPage() {
     <>
       <JsonLd data={[...servicesLd(), breadcrumbLd([{ name: "Home", path: "/" }, { name: "Services", path: "/services" }])]} />
       <PageHero eyebrow={servicesPage.eyebrow} title={servicesPage.title} intro={servicesPage.intro}>
-        <Link href="/pricing" className="btn btn-primary">
-          <span>See the plans</span>
+        <Link href="/work" className="btn btn-primary">
+          <span>See our work</span>
           <ArrowRight />
         </Link>
-        <WhatsAppButton variant="secondary" intent={{ type: "page", page: "services" }}>
-          Ask on WhatsApp
-        </WhatsAppButton>
+        <WhatsAppButton variant="secondary" intent={{ type: "page", page: "services" }} />
       </PageHero>
       <div className="container-x pb-[var(--section-y)]">
         <ServiceDetailList />

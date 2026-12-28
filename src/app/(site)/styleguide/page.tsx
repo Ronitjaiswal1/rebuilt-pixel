@@ -98,7 +98,7 @@ export default function StyleguidePage() {
           ))}
           <li className="grid gap-2 md:grid-cols-[14rem_1fr]">
             <span className="font-mono text-step--2 text-muted">step-1 · Lede</span>
-            <span className="lede">Fast, beautiful sites for small businesses. Three fixed prices, delivered in days.</span>
+            <span className="lede">AI, software and cloud systems, tested before launch and explained in plain words.</span>
           </li>
           <li className="grid gap-2 md:grid-cols-[14rem_1fr]">
             <span className="font-mono text-step--2 text-muted">step-0 · Body (65ch)</span>
@@ -126,7 +126,7 @@ export default function StyleguidePage() {
           <button type="button" className="btn btn-accent">
             <span>Accent</span>
           </button>
-          <WhatsAppButton>Chat on WhatsApp</WhatsAppButton>
+          <WhatsAppButton />
           <WhatsAppButton size="sm" variant="secondary">
             Small secondary
           </WhatsAppButton>

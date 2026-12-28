@@ -1,5 +1,5 @@
 import { pricingPage } from "@/content/pages";
-import { domainHostingExplainer } from "@/content/plans";
+import { domainHostingExplainer, engagements } from "@/content/plans";
 import { faqs } from "@/content/faq";
 import { pageMeta } from "@/lib/metadata";
 import { breadcrumbLd, faqLd, plansLd } from "@/lib/structured-data";
@@ -26,14 +26,43 @@ export default function PricingPage() {
 
       <section aria-labelledby="plans-heading" className="pb-[var(--section-y)]">
         <div className="container-x">
-          <h2 id="plans-heading" className="sr-only">
-            Plans
-          </h2>
           <ClientIntro />
+          <SectionHeader
+            eyebrow="Websites"
+            title="Website plans"
+            intro="Three fixed prices for business websites. One-time payment for design and build."
+            id="plans-heading"
+          />
+          <div className="mt-12" />
           <PlanCards />
           <div className="mt-8">
             <PlanSummaryDownload variant="link" />
           </div>
+        </div>
+      </section>
+
+      <section aria-labelledby="engagements-title" className="section bg-sunken">
+        <div className="container-x">
+          <SectionHeader
+            eyebrow="AI, data and cloud"
+            title="How we price everything else"
+            intro="AI assistants, automations, ML models, apps and cloud setups vary too much for a price list. So we scope them first, for free, and then quote a fixed price in writing."
+            id="engagements-title"
+          />
+          <ol className="mt-12 grid gap-px overflow-hidden rounded-lg border border-line bg-line md:grid-cols-3" data-reveal-stagger>
+            {engagements.map((e, i) => (
+              <li key={e.name} className="flex flex-col bg-surface p-6 sm:p-8">
+                <span className="num text-step--1 text-muted">0{i + 1}</span>
+                <h3 className="heading mt-4 text-step-3">{e.name}</h3>
+                <p className="num mt-2 font-display text-step-2 text-accent-text">{e.price}</p>
+                <p className="mt-4 text-step--1 text-muted">{e.body}</p>
+              </li>
+            ))}
+          </ol>
+          <p className="mt-6 max-w-3xl text-step--1 text-muted">
+            Every quote includes the expected monthly running costs (hosting, AI usage, storage), billed at actuals with
+            the invoice shown.
+          </p>
         </div>
       </section>
 
@@ -71,7 +100,7 @@ export default function PricingPage() {
         <div className="container-x">
           <div className="band-ink grid gap-8 rounded-lg p-8 sm:p-12 lg:grid-cols-12 lg:items-center" data-reveal>
             <div className="lg:col-span-8">
-              <p className="eyebrow">Custom projects</p>
+              <p className="eyebrow">Free scoping call</p>
               <h2 id="custom-title" className="display mt-4 text-step-5">
                 {pricingPage.customTitle}
               </h2>
@@ -79,7 +108,7 @@ export default function PricingPage() {
             </div>
             <div className="lg:col-span-4 lg:text-right">
               <WhatsAppButton size="lg" variant="accent" intent={{ type: "custom" }}>
-                Get a custom quote
+                Book a scoping call
               </WhatsAppButton>
             </div>
           </div>
@@ -97,7 +126,7 @@ export default function PricingPage() {
         </div>
       </section>
 
-      <FinalCta defaultInterest="Growth plan (₹13,999)" />
+      <FinalCta />
     </>
   );
 }

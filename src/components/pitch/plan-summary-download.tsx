@@ -4,6 +4,7 @@ import { useState } from "react";
 import { useClientName } from "@/hooks/use-client-name";
 import { Download } from "@/components/ui/icons";
 import { toast } from "@/components/ui/toast";
+import { siteUrl } from "@/lib/site-url";
 
 /** "Download as PDF": a one-page plan summary, personalised when ?client= is set. */
 export function PlanSummaryDownload({
@@ -20,7 +21,7 @@ export function PlanSummaryDownload({
     setBusy(true);
     try {
       const { buildPlanPdf } = await import("@/lib/plan-pdf");
-      const blob = await buildPlanPdf({ client, siteUrl: window.location.origin });
+      const blob = await buildPlanPdf({ client, siteUrl });
       const url = URL.createObjectURL(blob);
       const a = document.createElement("a");
       const slug = client ? `-${client.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "")}` : "";

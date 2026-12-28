@@ -24,16 +24,14 @@ export function FinalCta({
           </h2>
           <p className="lede mt-6">{body}</p>
           <div className="mt-10 flex flex-wrap items-center gap-4">
-            <WhatsAppButton size="lg" intent={intent} magnetic>
-              Chat on WhatsApp
-            </WhatsAppButton>
+            <WhatsAppButton size="lg" intent={intent} magnetic />
           </div>
           <p className="mt-4 text-step--1 text-muted">{site.responseTime}</p>
         </div>
         <div className="lg:col-span-6" data-reveal>
           <div className="rounded-lg border border-line bg-surface p-6 sm:p-8">
             <h3 className="heading text-step-2">Or leave your details</h3>
-            <p className="mt-1 text-step--1 text-muted">We&apos;ll get back to you on WhatsApp.</p>
+            <p className="mt-1 text-step--1 text-muted">We&apos;ll reply within one working day.</p>
             <div className="mt-6">
               <EnquiryForm compact idPrefix="cta" defaultInterest={defaultInterest} />
             </div>

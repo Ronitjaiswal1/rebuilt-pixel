@@ -1,5 +1,4 @@
 import type { StaticImageData } from "next/image";
-import coupleWalk from "@/assets/photos/couple-walk.jpg";
 
 export type Industry = {
   id: string;
@@ -11,50 +10,45 @@ export type Industry = {
 
 export const industries: Industry[] = [
   {
-    id: "photographers",
-    name: "Photo and video studios",
-    line: "Galleries that load fast, packages people can compare, and booking enquiries that land on WhatsApp.",
-    needs: ["Galleries by shoot type", "Packages page", "Date and city enquiry form", "Private proofing galleries"],
-    featured: {
-      href: "/for/photographers",
-      image: coupleWalk,
-      imageAlt: "A bride and groom in red wedding outfits walking hand in hand down a tree-lined path",
-    },
+    id: "retail",
+    name: "E-commerce and retail",
+    line: "Catch suspicious returns, answer product questions automatically and forecast what to stock.",
+    needs: ["Return and fraud checks", "Product Q&A assistant", "Demand forecasting", "Catalog clean-up"],
   },
   {
-    id: "clinics",
-    name: "Clinics and dentists",
-    line: "Show your doctors, timings and treatments clearly, and let patients request an appointment in a tap.",
-    needs: ["Doctor profiles", "Timings and location", "Appointment requests", "Treatment pages"],
+    id: "healthcare",
+    name: "Clinics and healthcare",
+    line: "Appointment booking, patient FAQs answered from your own information, and less paperwork for staff.",
+    needs: ["Booking and payments", "Patient FAQ assistant", "Document processing", "Secure records"],
   },
   {
-    id: "salons",
-    name: "Salons and spas",
-    line: "A price list people can actually read, before-and-after galleries, and booking requests on WhatsApp.",
-    needs: ["Service menu with prices", "Gallery", "Booking requests", "Offers section"],
+    id: "education",
+    name: "Education and training",
+    line: "Placement portals, course websites and study assistants that answer from your own material.",
+    needs: ["Portals with a CMS", "Study and support assistants", "Translation of course material", "Analytics"],
   },
   {
-    id: "restaurants",
-    name: "Restaurants and cafés",
-    line: "Your menu, photos and location in one fast page, with table bookings and delivery links up front.",
-    needs: ["Menu page", "Photo gallery", "Table enquiries", "Delivery app links"],
+    id: "logistics",
+    name: "Logistics and mobility",
+    line: "Computer vision on camera feeds, route and fleet dashboards, and forecasts you can plan around.",
+    needs: ["Camera analytics", "Fleet dashboards", "Forecasting", "Simulation"],
   },
   {
-    id: "coaches",
-    name: "Coaches and trainers",
-    line: "Explain your programmes, show your results honestly, and turn visitors into discovery calls.",
-    needs: ["Programme pages", "Session booking", "About and credentials", "Lead form"],
+    id: "finance",
+    name: "Finance and professional services",
+    line: "Pull data out of documents, match records across systems and automate reports your team builds by hand.",
+    needs: ["Document extraction", "Record matching", "Report automation", "Internal assistants"],
   },
   {
-    id: "shops",
-    name: "Local shops",
-    line: "Let your neighbourhood see what you stock, when you're open and how to order on WhatsApp.",
-    needs: ["Product highlights", "Opening hours and map", "WhatsApp ordering", "Google Business Profile"],
+    id: "local",
+    name: "Local businesses",
+    line: "A fast website on a fixed-price plan, enquiries straight to your phone, and simple automations that save hours.",
+    needs: ["Business website", "Enquiry handling", "Google Business Profile", "WhatsApp and email automation"],
   },
   {
     id: "startups",
     name: "Startups",
-    line: "A sharp launch site that explains the product in one scroll and collects early sign-ups.",
-    needs: ["Product story", "Waitlist or sign-up", "Pricing page", "Analytics"],
+    line: "An MVP, an AI feature or a cloud setup built properly the first time, so you can raise and grow on it.",
+    needs: ["MVP builds", "AI features", "CI/CD and cloud", "Technical due diligence"],
   },
 ];

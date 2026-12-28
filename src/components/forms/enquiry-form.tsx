@@ -2,17 +2,22 @@
 
 import { usePathname } from "next/navigation";
 import { useId, useState, type FormEvent } from "react";
-import { businessTypes, interests, parseEnquiry, type FieldErrors } from "@/lib/enquiry-schema";
-import { WhatsAppButton } from "@/components/ui/whatsapp-button";
+import { businessTypes, composeEnquiry, interests, parseEnquiry, type FieldErrors } from "@/lib/enquiry-schema";
+import { contactChannel, contactHref } from "@/lib/contact";
+import { pageNames } from "@/lib/whatsapp";
+import { basePath } from "@/lib/base-path";
+import { ContactOptions } from "@/components/sections/contact-options";
 import { Check } from "@/components/ui/icons";
 import { toast } from "@/components/ui/toast";
 
-type Status = "idle" | "sending" | "sent" | "error";
+type Status = "idle" | "handed-off" | "no-channel";
 
 /**
- * Enquiry form. Labelled fields with stable ids, inline errors linked by
- * aria-describedby, a honeypot, and a WhatsApp fallback when sending fails
- * (including when the device is offline mid-pitch).
+ * Enquiry form. The site is static (GitHub Pages), so there is no server to
+ * post to: the form validates the fields, composes a message and opens it in
+ * WhatsApp or the visitor's email app, whichever is configured in
+ * content/site.ts. With neither configured, it shows the message ready to copy
+ * next to the other ways to reach us.
  */
 export function EnquiryForm({
   defaultInterest = "",
@@ -28,63 +33,92 @@ export function EnquiryForm({
   const id = (f: string) => `${idPrefix}-${f}`;
   const [status, setStatus] = useState<Status>("idle");
   const [errors, setErrors] = useState<FieldErrors>({});
-  const [serverError, setServerError] = useState("");
+  const [composed, setComposed] = useState("");
 
-  async function onSubmit(e: FormEvent<HTMLFormElement>) {
+  function onSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
     const form = e.currentTarget;
     const raw = Object.fromEntries(new FormData(form).entries()) as Record<string, string>;
-    const { errors: errs } = parseEnquiry(raw);
+    if (raw.company_website) {
+      // Honeypot filled: pretend success, do nothing.
+      setStatus("handed-off");
+      return;
+    }
+    const { data, errors: errs } = parseEnquiry(raw);
     setErrors(errs);
-    setServerError("");
     if (Object.keys(errs).length > 0) {
       const first = Object.keys(errs)[0];
       form.querySelector<HTMLElement>(`#${id(first)}`)?.focus();
       return;
     }
-    setStatus("sending");
-    try {
-      const res = await fetch("/api/enquiry", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ ...raw, page: pathname }),
-      });
-      const json = (await res.json().catch(() => ({}))) as { ok?: boolean; error?: string; errors?: FieldErrors };
-      if (!res.ok || !json.ok) {
-        setErrors(json.errors ?? {});
-        throw new Error(json.error || "Something went wrong.");
-      }
-      setStatus("sent");
-      form.reset();
-      toast("Thanks! Your enquiry is in. We'll reply soon.", "success");
-    } catch (err) {
-      const offline = typeof navigator !== "undefined" && !navigator.onLine;
-      const message = offline
-        ? "You're offline right now. Send us a WhatsApp message instead and it'll go through when you're back online."
-        : err instanceof Error
-          ? err.message
-          : "Something went wrong.";
-      setServerError(message);
-      setStatus("error");
-      toast(message, "error");
+    const path = (pathname.replace(basePath, "") || "/").replace(/\/$/, "") || "/";
+    const message = composeEnquiry(data, pageNames[path] ?? path);
+    setComposed(message);
+
+    if (contactChannel === "whatsapp") {
+      window.open(contactHref(message), "_blank", "noopener,noreferrer");
+      setStatus("handed-off");
+    } else if (contactChannel === "email") {
+      window.location.href = contactHref(message);
+      setStatus("handed-off");
+    } else {
+      setStatus("no-channel");
     }
   }
 
-  if (status === "sent") {
+  async function copyMessage() {
+    try {
+      await navigator.clipboard.writeText(composed);
+      toast("Message copied.", "success");
+    } catch {
+      toast("Couldn't copy automatically. Select the text and copy it.", "error");
+    }
+  }
+
+  if (status === "handed-off") {
     return (
       <div className="rounded-lg border border-line bg-surface p-8" role="status">
         <span className="grid size-12 place-items-center rounded-full bg-success text-white">
           <Check size={24} />
         </span>
-        <h3 className="heading mt-6 text-step-3">Thanks, we&apos;ve got it.</h3>
+        <h3 className="heading mt-6 text-step-3">Almost done: press send.</h3>
         <p className="mt-2 text-muted">
-          We&apos;ll reply on WhatsApp or email soon. If it&apos;s urgent, message us directly.
+          We opened your message in {contactChannel === "whatsapp" ? "WhatsApp" : "your email app"}. Send it and
+          we&apos;ll reply within one working day.
         </p>
         <div className="mt-6 flex flex-wrap gap-3">
-          <WhatsAppButton size="sm">Chat on WhatsApp</WhatsAppButton>
+          <a
+            href={contactHref(composed)}
+            target={contactChannel === "whatsapp" ? "_blank" : undefined}
+            rel="noopener noreferrer"
+            className="btn btn-primary btn-sm"
+          >
+            <span>Open it again</span>
+          </a>
           <button type="button" className="btn btn-secondary btn-sm" onClick={() => setStatus("idle")}>
-            <span>Send another</span>
+            <span>Edit details</span>
           </button>
+        </div>
+      </div>
+    );
+  }
+
+  if (status === "no-channel") {
+    return (
+      <div className="rounded-lg border border-line bg-surface p-6 sm:p-8" role="status">
+        <h3 className="heading text-step-3">Your message is ready.</h3>
+        <p className="mt-2 text-muted">Copy it and send it to us through any of these:</p>
+        <pre className="mt-5 max-h-56 overflow-auto whitespace-pre-wrap rounded-md bg-sunken p-4 text-step--1">{composed}</pre>
+        <div className="mt-4 flex flex-wrap gap-3">
+          <button type="button" className="btn btn-primary btn-sm" onClick={copyMessage}>
+            <span>Copy message</span>
+          </button>
+          <button type="button" className="btn btn-secondary btn-sm" onClick={() => setStatus("idle")}>
+            <span>Edit details</span>
+          </button>
+        </div>
+        <div className="mt-6">
+          <ContactOptions message={composed} />
         </div>
       </div>
     );
@@ -93,8 +127,15 @@ export function EnquiryForm({
   const describedBy = (f: keyof FieldErrors, hint?: boolean) =>
     [errors[f] ? id(`${f}-error`) : "", hint ? id(`${f}-hint`) : ""].filter(Boolean).join(" ") || undefined;
 
+  const fieldError = (f: keyof FieldErrors) =>
+    errors[f] ? (
+      <p id={id(`${f}-error`)} className="field-error">
+        {errors[f]}
+      </p>
+    ) : null;
+
   return (
-    <form noValidate onSubmit={onSubmit} className="grid gap-5" aria-describedby={serverError ? `${uid}-server` : undefined}>
+    <form noValidate onSubmit={onSubmit} className="grid gap-5" aria-describedby={`${uid}-how`}>
       <div className={`grid gap-5 ${compact ? "" : "sm:grid-cols-2"}`}>
         <div>
           <label htmlFor={id("name")} className="field-label">
@@ -109,98 +150,77 @@ export function EnquiryForm({
             aria-invalid={Boolean(errors.name)}
             aria-describedby={describedBy("name")}
           />
-          {errors.name ? (
-            <p id={id("name-error")} className="field-error">
-              {errors.name}
-            </p>
-          ) : null}
+          {fieldError("name")}
         </div>
         <div>
-          <label htmlFor={id("phone")} className="field-label">
-            WhatsApp number
+          <label htmlFor={id("reply")} className="field-label">
+            Email or phone
           </label>
           <input
-            id={id("phone")}
-            name="phone"
-            type="tel"
-            inputMode="tel"
-            autoComplete="tel"
+            id={id("reply")}
+            name="reply"
+            autoComplete="email"
             required
-            placeholder="98765 43210"
-            className="field num"
-            aria-invalid={Boolean(errors.phone)}
-            aria-describedby={describedBy("phone")}
+            className="field"
+            aria-invalid={Boolean(errors.reply)}
+            aria-describedby={describedBy("reply")}
           />
-          {errors.phone ? (
-            <p id={id("phone-error")} className="field-error">
-              {errors.phone}
-            </p>
-          ) : null}
+          {fieldError("reply")}
         </div>
       </div>
 
       {!compact ? (
-        <div>
-          <label htmlFor={id("email")} className="field-label">
-            Email <span className="font-normal text-muted">(optional)</span>
-          </label>
-          <input
-            id={id("email")}
-            name="email"
-            type="email"
-            autoComplete="email"
-            className="field"
-            aria-invalid={Boolean(errors.email)}
-            aria-describedby={describedBy("email")}
-          />
-          {errors.email ? (
-            <p id={id("email-error")} className="field-error">
-              {errors.email}
-            </p>
-          ) : null}
+        <div className="grid gap-5 sm:grid-cols-2">
+          <div>
+            <label htmlFor={id("company")} className="field-label">
+              Company <span className="font-normal text-muted">(optional)</span>
+            </label>
+            <input id={id("company")} name="company" autoComplete="organization" className="field" />
+          </div>
+          <div>
+            <label htmlFor={id("business")} className="field-label">
+              Industry <span className="font-normal text-muted">(optional)</span>
+            </label>
+            <select id={id("business")} name="business" className="field" defaultValue="">
+              <option value="">Choose one</option>
+              {businessTypes.map((b) => (
+                <option key={b}>{b}</option>
+              ))}
+            </select>
+          </div>
         </div>
       ) : null}
 
-      <div className={`grid gap-5 ${compact ? "" : "sm:grid-cols-2"}`}>
-        <div>
-          <label htmlFor={id("business")} className="field-label">
-            Type of business
-          </label>
-          <select id={id("business")} name="business" className="field" defaultValue="">
-            <option value="">Choose one</option>
-            {businessTypes.map((b) => (
-              <option key={b}>{b}</option>
-            ))}
-          </select>
-        </div>
-        <div>
-          <label htmlFor={id("interest")} className="field-label">
-            Interested in
-          </label>
-          <select id={id("interest")} name="interest" className="field" defaultValue={defaultInterest}>
-            <option value="">Choose one</option>
-            {interests.map((b) => (
-              <option key={b}>{b}</option>
-            ))}
-          </select>
-        </div>
+      <div>
+        <label htmlFor={id("interest")} className="field-label">
+          Interested in
+        </label>
+        <select id={id("interest")} name="interest" className="field" defaultValue={defaultInterest}>
+          <option value="">Choose one</option>
+          {interests.map((b) => (
+            <option key={b}>{b}</option>
+          ))}
+        </select>
       </div>
 
       <div>
         <label htmlFor={id("message")} className="field-label">
-          Tell us a little <span className="font-normal text-muted">(optional)</span>
+          What do you want to build or automate?
         </label>
         <textarea
           id={id("message")}
           name="message"
-          rows={compact ? 3 : 4}
+          rows={compact ? 3 : 5}
+          required
           className="field"
-          placeholder="What does your business do, and what do you need the website to do?"
-          aria-describedby={id("message-hint")}
+          placeholder="For example: our support team answers the same 40 questions every day from a PDF manual."
+          aria-invalid={Boolean(errors.message)}
+          aria-describedby={describedBy("message", true)}
         />
         <p id={id("message-hint")} className="field-hint">
           A rough idea is enough. We&apos;ll ask the rest.
         </p>
+        {fieldError("message")}
       </div>
 
       {/* Honeypot: hidden from people and assistive tech, attractive to bots. */}
@@ -209,20 +229,21 @@ export function EnquiryForm({
         <input id={id("company_website")} name="company_website" tabIndex={-1} autoComplete="off" />
       </div>
 
-      {serverError ? (
-        <div id={`${uid}-server`} role="alert" className="rounded-md border border-error/40 bg-error/5 p-4 text-step--1">
-          <p className="font-semibold text-error">{serverError}</p>
-          <div className="mt-3">
-            <WhatsAppButton size="sm">Send on WhatsApp instead</WhatsAppButton>
-          </div>
-        </div>
-      ) : null}
-
       <div className="flex flex-wrap items-center gap-4">
-        <button type="submit" className="btn btn-primary" disabled={status === "sending"} aria-busy={status === "sending"}>
-          <span>{status === "sending" ? "Sending…" : "Send enquiry"}</span>
+        <button type="submit" className="btn btn-primary">
+          <span>
+            {contactChannel === "whatsapp"
+              ? "Continue in WhatsApp"
+              : contactChannel === "email"
+                ? "Continue in email"
+                : "Prepare my message"}
+          </span>
         </button>
-        <p className="text-step--1 text-muted">We&apos;ll never share your number.</p>
+        <p id={`${uid}-how`} className="text-step--1 text-muted">
+          {contactChannel === "page"
+            ? "Nothing is sent from this page; you choose how to send it."
+            : "Nothing is sent until you press send."}
+        </p>
       </div>
     </form>
   );
